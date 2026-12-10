@@ -10,7 +10,9 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.PipeBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -23,7 +25,7 @@ import net.nezerit6.industrialage.energy.IEnergyHandler;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class CableBlock extends Block {
+public class CableBlock extends Block implements EntityBlock {
     public static final MapCodec<CableBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             StringRepresentable.fromEnum(CableType::values).fieldOf("cable").forGetter(CableBlock::getCableType),
             propertiesCodec()
@@ -50,6 +52,11 @@ public class CableBlock extends Block {
     @Override
     protected MapCodec<? extends Block> codec() {
         return CODEC;
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new CableBlockEntity(pos, state);
     }
 
     @Override

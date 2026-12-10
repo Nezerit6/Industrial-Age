@@ -69,6 +69,15 @@ public class EnergyBuffer implements IEnergyHandler {
         stored = Math.max(0, Math.min(value, getCapacity()));
     }
 
+    public long generate(long amount) {
+        long added = Math.min(amount, getFreeSpace());
+        if (added > 0) {
+            stored += added;
+            onChange.run();
+        }
+        return added;
+    }
+
     @Override
     public boolean canReceiveFrom(@Nullable Direction side) {
         return inputTier != null && (side == null || inputSides.test(side));
