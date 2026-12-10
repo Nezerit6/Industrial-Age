@@ -5,6 +5,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.nezerit6.industrialage.registry.ModBlocks;
+import net.nezerit6.industrialage.registry.ModCreativeTabs;
 import net.nezerit6.industrialage.registry.ModItems;
 
 @Mod(IndustrialAge.MODID)
@@ -14,6 +15,7 @@ public final class IndustrialAge {
     public IndustrialAge(IEventBus modBus, ModContainer container) {
         ModBlocks.REGISTER.register(modBus);
         ModItems.REGISTER.register(modBus);
+        ModCreativeTabs.REGISTER.register(modBus);
     }
 
     public static ResourceLocation id(String path) {
