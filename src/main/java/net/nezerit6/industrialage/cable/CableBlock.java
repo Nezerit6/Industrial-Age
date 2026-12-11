@@ -89,7 +89,7 @@ public class CableBlock extends Block implements EntityBlock {
         }
         Direction side = dir.getOpposite();
         IEnergyHandler handler = realLevel.getCapability(EnergyCapabilities.BLOCK, other, side);
-        return handler != null && (handler.canReceiveFrom(side) || handler.canEmitTo(side));
+        return handler != null && handler.connectsTo(side);
     }
 
     @Override

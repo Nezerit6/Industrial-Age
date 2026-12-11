@@ -12,6 +12,10 @@ public interface IEnergyHandler {
 
     boolean canEmitTo(@Nullable Direction side);
 
+    default boolean connectsTo(@Nullable Direction side) {
+        return canReceiveFrom(side) || canEmitTo(side);
+    }
+
     VoltageTier getInputTier();
 
     VoltageTier getOutputTier();

@@ -4,6 +4,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+import net.nezerit6.industrialage.energy.grid.EnergyNetManager;
 import net.nezerit6.industrialage.registry.ModBlockEntities;
 import net.nezerit6.industrialage.registry.ModBlocks;
 import net.nezerit6.industrialage.registry.ModCreativeTabs;
@@ -18,6 +20,7 @@ public final class IndustrialAge {
         ModItems.REGISTER.register(modBus);
         ModBlockEntities.REGISTER.register(modBus);
         ModCreativeTabs.REGISTER.register(modBus);
+        EnergyNetManager.register(NeoForge.EVENT_BUS);
     }
 
     public static ResourceLocation id(String path) {
