@@ -1,11 +1,17 @@
 package net.nezerit6.industrialage.registry;
 
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.nezerit6.industrialage.energy.EnergyCapabilities;
+import net.nezerit6.industrialage.energy.FeStorageAdapter;
+import net.nezerit6.industrialage.generator.SolidFuelGeneratorBlockEntity;
 
 public final class ModCapabilities {
     public static void register(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(EnergyCapabilities.BLOCK, ModBlockEntities.SOLID_FUEL_GENERATOR.get(), (be, side) -> be.getEnergy());
+        var generator = ModBlockEntities.SOLID_FUEL_GENERATOR.get();
+        event.registerBlockEntity(EnergyCapabilities.BLOCK, generator, (be, side) -> be.getEnergy());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, generator, (be, side) -> new FeStorageAdapter(be.getEnergy(), side));
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, generator, SolidFuelGeneratorBlockEntity::getItemHandler);
     }
 
     private ModCapabilities() {

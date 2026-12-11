@@ -1,21 +1,30 @@
 package net.nezerit6.industrialage.generator;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.wrapper.RangedWrapper;
 import net.nezerit6.industrialage.Config;
 import net.nezerit6.industrialage.energy.EnergyBuffer;
 import net.nezerit6.industrialage.energy.VoltageTier;
 import net.nezerit6.industrialage.energy.grid.EnergyNetManager;
 import net.nezerit6.industrialage.machine.MachineBlock;
 import net.nezerit6.industrialage.registry.ModBlockEntities;
+import org.jetbrains.annotations.Nullable;
 
-public class SolidFuelGeneratorBlockEntity extends BlockEntity {
+public class SolidFuelGeneratorBlockEntity extends BlockEntity implements MenuProvider {
     public static final int SLOT_FUEL = 0;
     public static final int SLOT_CHARGE = 1;
 
@@ -30,6 +39,12 @@ public class SolidFuelGeneratorBlockEntity extends BlockEntity {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             return slot == SLOT_FUEL && isFuel(stack);
+        }
+    };
+    private final IItemHandler automation = new RangedWrapper(items, SLOT_FUEL, SLOT_FUEL + 1) {
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            return isFuel(getStackInSlot(slot)) ? ItemStack.EMPTY : super.extractItem(slot, amount, simulate);
         }
     };
 
@@ -50,6 +65,10 @@ public class SolidFuelGeneratorBlockEntity extends BlockEntity {
 
     public ItemStackHandler getItems() {
         return items;
+    }
+
+    public IItemHandler getItemHandler(@Nullable Direction side) {
+        return side == null ? items : automation;
     }
 
     public void serverTick() {
@@ -84,6 +103,20 @@ public class SolidFuelGeneratorBlockEntity extends BlockEntity {
         } else {
             items.extractItem(SLOT_FUEL, 1, false);
         }
+    }
+
+    public long[] getSyncData() {
+        return new long[]{energy.getStored(), energy.getCapacity(), burnTime, burnDuration};
+    }
+
+    @Override
+    public Component getDisplayName() {
+        return getBlockState().getBlock().getName();
+    }
+
+    @Override
+    public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+        return new SolidFuelGeneratorMenu(id, inventory, this);
     }
 
     @Override
