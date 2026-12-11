@@ -1,0 +1,27 @@
+package net.nezerit6.industrialage;
+
+import net.neoforged.neoforge.common.ModConfigSpec;
+
+public final class Config {
+    private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+
+    public static final ModConfigSpec.IntValue GENERATOR_OUTPUT;
+    public static final ModConfigSpec.IntValue GENERATOR_CAPACITY;
+    public static final ModConfigSpec.DoubleValue GENERATOR_FUEL_MULTIPLIER;
+
+    static {
+        BUILDER.push("solid_fuel_generator");
+        GENERATOR_OUTPUT = BUILDER.comment("FE produced per tick while burning.")
+                .defineInRange("output", 12, 1, 1_000_000);
+        GENERATOR_CAPACITY = BUILDER.comment("Internal buffer, FE.")
+                .defineInRange("capacity", 6000, 1, Integer.MAX_VALUE);
+        GENERATOR_FUEL_MULTIPLIER = BUILDER.comment("Burn time relative to a vanilla furnace.")
+                .defineInRange("fuelMultiplier", 0.5, 0.01, 100.0);
+        BUILDER.pop();
+    }
+
+    public static final ModConfigSpec SPEC = BUILDER.build();
+
+    private Config() {
+    }
+}

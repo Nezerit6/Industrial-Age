@@ -9,6 +9,7 @@ public final class ModItems {
     public static final DeferredRegister.Items REGISTER = DeferredRegister.createItems(IndustrialAge.MODID);
 
     public static final DeferredItem<BlockItem> TIN_CABLE = REGISTER.registerSimpleBlockItem(ModBlocks.TIN_CABLE);
+    public static final DeferredItem<BlockItem> SOLID_FUEL_GENERATOR = REGISTER.registerSimpleBlockItem(ModBlocks.SOLID_FUEL_GENERATOR);
 
     private ModItems() {
     }
