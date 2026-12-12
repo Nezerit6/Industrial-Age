@@ -1,4 +1,9 @@
 {
+  "item.industrial_age.iron_forge_hammer": "Iron Forge Hammer",
+  "item.industrial_age.cutter": "Cutter",
+  "item.industrial_age.iron_plate": "Iron Plate",
+  "item.industrial_age.copper_plate": "Copper Plate",
+  "item.industrial_age.tin_plate": "Tin Plate",
   "block.industrial_age.tin_ore": "Tin Ore",
   "block.industrial_age.deepslate_tin_ore": "Deepslate Tin Ore",
   "block.industrial_age.tin_block": "Block of Tin",

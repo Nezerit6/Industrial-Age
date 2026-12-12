@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "tag": "c:plates/copper"
+    },
+    {
+      "item": "industrial_age:cutter"
+    }
+  ],
+  "result": {
+    "id": "industrial_age:copper_cable",
+    "count": 2
+  }
+}

@@ -5,6 +5,7 @@ import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.nezerit6.industrialage.IndustrialAge;
+import net.nezerit6.industrialage.item.CraftingToolItem;
 
 public final class ModItems {
     public static final DeferredRegister.Items REGISTER = DeferredRegister.createItems(IndustrialAge.MODID);
@@ -15,6 +16,11 @@ public final class ModItems {
     public static final DeferredItem<Item> TIN_INGOT = REGISTER.registerSimpleItem("tin_ingot");
     public static final DeferredItem<Item> TIN_NUGGET = REGISTER.registerSimpleItem("tin_nugget");
     public static final DeferredItem<BlockItem> TIN_BLOCK = REGISTER.registerSimpleBlockItem(ModBlocks.TIN_BLOCK);
+    public static final DeferredItem<Item> IRON_PLATE = REGISTER.registerSimpleItem("iron_plate");
+    public static final DeferredItem<Item> COPPER_PLATE = REGISTER.registerSimpleItem("copper_plate");
+    public static final DeferredItem<Item> TIN_PLATE = REGISTER.registerSimpleItem("tin_plate");
+    public static final DeferredItem<CraftingToolItem> IRON_FORGE_HAMMER = REGISTER.registerItem("iron_forge_hammer", properties -> new CraftingToolItem(properties, 80));
+    public static final DeferredItem<CraftingToolItem> CUTTER = REGISTER.registerItem("cutter", properties -> new CraftingToolItem(properties, 60));
     public static final DeferredItem<BlockItem> TIN_CABLE = REGISTER.registerSimpleBlockItem(ModBlocks.TIN_CABLE);
     public static final DeferredItem<BlockItem> COPPER_CABLE = REGISTER.registerSimpleBlockItem(ModBlocks.COPPER_CABLE);
     public static final DeferredItem<BlockItem> MACHINE_CASING = REGISTER.registerSimpleBlockItem(ModBlocks.MACHINE_CASING);
