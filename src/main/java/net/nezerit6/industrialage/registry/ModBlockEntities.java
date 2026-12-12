@@ -7,18 +7,21 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.nezerit6.industrialage.IndustrialAge;
 import net.nezerit6.industrialage.cable.CableBlockEntity;
 import net.nezerit6.industrialage.generator.SolidFuelGeneratorBlockEntity;
+import net.nezerit6.industrialage.machine.ElectricFurnaceBlockEntity;
 import net.nezerit6.industrialage.storage.EnergyCellBlockEntity;
 
 public final class ModBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> REGISTER = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, IndustrialAge.MODID);
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CableBlockEntity>> CABLE = REGISTER.register("cable",
-            () -> BlockEntityType.Builder.of(CableBlockEntity::new, ModBlocks.TIN_CABLE.get()).build(null));
+            () -> BlockEntityType.Builder.of(CableBlockEntity::new, ModBlocks.TIN_CABLE.get(), ModBlocks.COPPER_CABLE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolidFuelGeneratorBlockEntity>> SOLID_FUEL_GENERATOR =
             REGISTER.register("solid_fuel_generator",
                     () -> BlockEntityType.Builder.of(SolidFuelGeneratorBlockEntity::new, ModBlocks.SOLID_FUEL_GENERATOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EnergyCellBlockEntity>> ENERGY_CELL = REGISTER.register("energy_cell",
             () -> BlockEntityType.Builder.of(EnergyCellBlockEntity::new, ModBlocks.LV_ENERGY_CELL.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectricFurnaceBlockEntity>> ELECTRIC_FURNACE = REGISTER.register("electric_furnace",
+            () -> BlockEntityType.Builder.of(ElectricFurnaceBlockEntity::new, ModBlocks.ELECTRIC_FURNACE.get()).build(null));
 
     private ModBlockEntities() {
     }

@@ -4,6 +4,8 @@
   "block.industrial_age.copper_cable": "Copper Cable",
   "itemGroup.industrial_age": "Industrial Age",
   "block.industrial_age.lv_energy_cell": "LV Energy Cell",
+  "block.industrial_age.electric_furnace": "Electric Furnace",
+  "gui.industrial_age.collect_experience": "Collect experience",
   "gui.industrial_age.stored": "Stored energy:",
   "tooltip.industrial_age.energy": "%s / %s FE"
 }

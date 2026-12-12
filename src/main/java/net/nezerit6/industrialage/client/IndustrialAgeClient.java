@@ -19,6 +19,7 @@ public final class IndustrialAgeClient {
     private static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenus.SOLID_FUEL_GENERATOR.get(), SolidFuelGeneratorScreen::new);
         event.register(ModMenus.ENERGY_CELL.get(), EnergyCellScreen::new);
+        event.register(ModMenus.ELECTRIC_FURNACE.get(), ElectricFurnaceScreen::new);
     }
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
