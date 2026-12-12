@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "bark",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "industrial_age:rubber_log"
+    }
+  },
+  "result": {
+    "id": "industrial_age:rubber_wood",
+    "count": 3
+  }
+}

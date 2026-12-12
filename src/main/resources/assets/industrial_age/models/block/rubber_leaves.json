@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "industrial_age:block/rubber_leaves"
+  }
+}

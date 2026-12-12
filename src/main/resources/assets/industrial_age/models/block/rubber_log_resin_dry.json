@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "north": "industrial_age:block/rubber_log_resin_dry",
+    "south": "industrial_age:block/rubber_log",
+    "east": "industrial_age:block/rubber_log",
+    "west": "industrial_age:block/rubber_log",
+    "up": "industrial_age:block/rubber_log_top",
+    "down": "industrial_age:block/rubber_log_top",
+    "particle": "industrial_age:block/rubber_log"
+  }
+}

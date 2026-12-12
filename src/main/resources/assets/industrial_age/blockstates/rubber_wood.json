@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "industrial_age:block/rubber_wood"
+    },
+    "axis=z": {
+      "model": "industrial_age:block/rubber_wood",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "industrial_age:block/rubber_wood",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

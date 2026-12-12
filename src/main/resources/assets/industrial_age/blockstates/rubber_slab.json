@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "industrial_age:block/rubber_slab"
+    },
+    "type=top": {
+      "model": "industrial_age:block/rubber_slab_top"
+    },
+    "type=double": {
+      "model": "industrial_age:block/rubber_planks"
+    }
+  }
+}

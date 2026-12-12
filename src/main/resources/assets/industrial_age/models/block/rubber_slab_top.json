@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "industrial_age:block/rubber_planks",
+    "top": "industrial_age:block/rubber_planks",
+    "side": "industrial_age:block/rubber_planks"
+  }
+}
