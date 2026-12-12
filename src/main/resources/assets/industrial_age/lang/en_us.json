@@ -1,4 +1,10 @@
 {
+  "block.industrial_age.tin_ore": "Tin Ore",
+  "block.industrial_age.deepslate_tin_ore": "Deepslate Tin Ore",
+  "block.industrial_age.tin_block": "Block of Tin",
+  "item.industrial_age.raw_tin": "Raw Tin",
+  "item.industrial_age.tin_ingot": "Tin Ingot",
+  "item.industrial_age.tin_nugget": "Tin Nugget",
   "block.industrial_age.solid_fuel_generator": "Solid Fuel Generator",
   "block.industrial_age.tin_cable": "Tin Cable",
   "block.industrial_age.copper_cable": "Copper Cable",

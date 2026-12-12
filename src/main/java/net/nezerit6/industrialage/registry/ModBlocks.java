@@ -1,6 +1,8 @@
 package net.nezerit6.industrialage.registry;
 
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -24,6 +26,17 @@ public final class ModBlocks {
     public static final DeferredBlock<SolidFuelGeneratorBlock> SOLID_FUEL_GENERATOR = REGISTER.registerBlock("solid_fuel_generator",
             SolidFuelGeneratorBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 6.0f)
                     .sound(SoundType.METAL).lightLevel(state -> state.getValue(MachineBlock.LIT) ? 13 : 0));
+
+    public static final DeferredBlock<Block> TIN_ORE = REGISTER.registerBlock("tin_ore",
+            properties -> new DropExperienceBlock(UniformInt.of(0, 0), properties),
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).requiresCorrectToolForDrops().strength(3.0f, 3.0f));
+    public static final DeferredBlock<Block> DEEPSLATE_TIN_ORE = REGISTER.registerBlock("deepslate_tin_ore",
+            properties -> new DropExperienceBlock(UniformInt.of(0, 0), properties),
+            BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).requiresCorrectToolForDrops()
+                    .strength(4.5f, 3.0f).sound(SoundType.DEEPSLATE));
+    public static final DeferredBlock<Block> TIN_BLOCK = REGISTER.registerSimpleBlock("tin_block",
+            BlockBehaviour.Properties.of().mapColor(MapColor.CLAY).requiresCorrectToolForDrops()
+                    .strength(5.0f, 6.0f).sound(SoundType.METAL));
 
     public static final DeferredBlock<Block> MACHINE_CASING = REGISTER.registerSimpleBlock("machine_casing",
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 6.0f).sound(SoundType.METAL));

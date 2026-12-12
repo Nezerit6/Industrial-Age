@@ -1,5 +1,8 @@
 {
   "values": [
+    "industrial_age:tin_ore",
+    "industrial_age:deepslate_tin_ore",
+    "industrial_age:tin_block",
     "industrial_age:solid_fuel_generator",
     "industrial_age:lv_energy_cell",
     "industrial_age:electric_furnace",
