@@ -11,6 +11,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> TIN_CABLE = REGISTER.registerSimpleBlockItem(ModBlocks.TIN_CABLE);
     public static final DeferredItem<BlockItem> SOLID_FUEL_GENERATOR = REGISTER.registerSimpleBlockItem(ModBlocks.SOLID_FUEL_GENERATOR);
 
+    public static final DeferredItem<BlockItem> LV_ENERGY_CELL = REGISTER.registerSimpleBlockItem(ModBlocks.LV_ENERGY_CELL);
+
     private ModItems() {
     }
 }

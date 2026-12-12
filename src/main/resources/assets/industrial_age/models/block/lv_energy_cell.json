@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "north": "industrial_age:block/machine/lv_energy_cell_front",
+    "south": "industrial_age:block/machine/machine_side",
+    "east": "industrial_age:block/machine/lv_energy_cell_side",
+    "west": "industrial_age:block/machine/lv_energy_cell_side",
+    "up": "industrial_age:block/machine/lv_energy_cell_top",
+    "down": "industrial_age:block/machine/machine_bottom",
+    "particle": "industrial_age:block/machine/machine_side"
+  }
+}

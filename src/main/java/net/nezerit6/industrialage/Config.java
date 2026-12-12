@@ -8,6 +8,7 @@ public final class Config {
     public static final ModConfigSpec.IntValue GENERATOR_OUTPUT;
     public static final ModConfigSpec.IntValue GENERATOR_CAPACITY;
     public static final ModConfigSpec.DoubleValue GENERATOR_FUEL_MULTIPLIER;
+    public static final ModConfigSpec.IntValue ENERGY_CELL_CAPACITY;
 
     static {
         BUILDER.push("solid_fuel_generator");
@@ -17,6 +18,10 @@ public final class Config {
                 .defineInRange("capacity", 6000, 1, Integer.MAX_VALUE);
         GENERATOR_FUEL_MULTIPLIER = BUILDER.comment("Burn time relative to a vanilla furnace.")
                 .defineInRange("fuelMultiplier", 0.5, 0.01, 100.0);
+        BUILDER.pop();
+        BUILDER.push("lv_energy_cell");
+        ENERGY_CELL_CAPACITY = BUILDER.comment("Storage, FE.")
+                .defineInRange("capacity", 40_000, 1, Integer.MAX_VALUE);
         BUILDER.pop();
     }
 

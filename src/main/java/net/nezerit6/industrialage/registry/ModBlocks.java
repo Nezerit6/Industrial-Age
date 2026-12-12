@@ -11,6 +11,7 @@ import net.nezerit6.industrialage.cable.CableBlock;
 import net.nezerit6.industrialage.cable.CableType;
 import net.nezerit6.industrialage.generator.SolidFuelGeneratorBlock;
 import net.nezerit6.industrialage.machine.MachineBlock;
+import net.nezerit6.industrialage.storage.EnergyCellBlock;
 
 public final class ModBlocks {
     public static final DeferredRegister.Blocks REGISTER = DeferredRegister.createBlocks(IndustrialAge.MODID);
@@ -20,6 +21,9 @@ public final class ModBlocks {
     public static final DeferredBlock<SolidFuelGeneratorBlock> SOLID_FUEL_GENERATOR = REGISTER.registerBlock("solid_fuel_generator",
             SolidFuelGeneratorBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 6.0f)
                     .sound(SoundType.METAL).lightLevel(state -> state.getValue(MachineBlock.LIT) ? 13 : 0));
+
+    public static final DeferredBlock<EnergyCellBlock> LV_ENERGY_CELL = REGISTER.registerBlock("lv_energy_cell",
+            EnergyCellBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 6.0f).sound(SoundType.METAL));
 
     private static DeferredBlock<CableBlock> cable(CableType type, MapColor color, SoundType sound) {
         return REGISTER.registerBlock(type.getSerializedName(), properties -> new CableBlock(type, properties),

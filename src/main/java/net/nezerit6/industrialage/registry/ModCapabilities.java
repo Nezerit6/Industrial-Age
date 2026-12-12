@@ -5,6 +5,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.nezerit6.industrialage.energy.EnergyCapabilities;
 import net.nezerit6.industrialage.energy.FeStorageAdapter;
 import net.nezerit6.industrialage.generator.SolidFuelGeneratorBlockEntity;
+import net.nezerit6.industrialage.storage.EnergyCellBlockEntity;
 
 public final class ModCapabilities {
     public static void register(RegisterCapabilitiesEvent event) {
@@ -12,6 +13,10 @@ public final class ModCapabilities {
         event.registerBlockEntity(EnergyCapabilities.BLOCK, generator, (be, side) -> be.getEnergy());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, generator, (be, side) -> new FeStorageAdapter(be.getEnergy(), side));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, generator, SolidFuelGeneratorBlockEntity::getItemHandler);
+        var cell = ModBlockEntities.ENERGY_CELL.get();
+        event.registerBlockEntity(EnergyCapabilities.BLOCK, cell, (be, side) -> be.getEnergy());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, cell, (be, side) -> new FeStorageAdapter(be.getEnergy(), side));
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, cell, (be, side) -> be.getItems());
     }
 
     private ModCapabilities() {

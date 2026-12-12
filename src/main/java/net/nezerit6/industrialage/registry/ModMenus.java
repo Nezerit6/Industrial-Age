@@ -7,12 +7,15 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.nezerit6.industrialage.IndustrialAge;
 import net.nezerit6.industrialage.generator.SolidFuelGeneratorMenu;
+import net.nezerit6.industrialage.storage.EnergyCellMenu;
 
 public final class ModMenus {
     public static final DeferredRegister<MenuType<?>> REGISTER = DeferredRegister.create(Registries.MENU, IndustrialAge.MODID);
 
     public static final DeferredHolder<MenuType<?>, MenuType<SolidFuelGeneratorMenu>> SOLID_FUEL_GENERATOR =
             REGISTER.register("solid_fuel_generator", () -> IMenuTypeExtension.create(SolidFuelGeneratorMenu::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<EnergyCellMenu>> ENERGY_CELL =
+            REGISTER.register("energy_cell", () -> IMenuTypeExtension.create(EnergyCellMenu::new));
 
     private ModMenus() {
     }

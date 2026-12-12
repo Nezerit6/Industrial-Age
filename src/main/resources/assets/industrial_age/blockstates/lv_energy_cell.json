@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrial_age:block/lv_energy_cell"
+    },
+    "facing=east": {
+      "model": "industrial_age:block/lv_energy_cell",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrial_age:block/lv_energy_cell",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrial_age:block/lv_energy_cell",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "industrial_age:block/lv_energy_cell",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "industrial_age:block/lv_energy_cell",
+      "x": 90
+    }
+  }
+}

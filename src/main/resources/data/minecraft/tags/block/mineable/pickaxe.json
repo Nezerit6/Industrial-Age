@@ -1,5 +1,6 @@
 {
   "values": [
-    "industrial_age:solid_fuel_generator"
+    "industrial_age:solid_fuel_generator",
+    "industrial_age:lv_energy_cell"
   ]
 }
