@@ -3,7 +3,8 @@ package net.nezerit6.industrialage.cable;
 import net.minecraft.util.StringRepresentable;
 
 public enum CableType implements StringRepresentable {
-    TIN("tin_cable", 4, 200);
+    TIN("tin_cable", 4, 200),
+    COPPER("copper_cable", 4, 200);
 
     private final String name;
     private final int thickness;
