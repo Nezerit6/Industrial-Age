@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "PCP",
+    "BBB",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/tin"
+    },
+    "C": {
+      "item": "industrial_age:insulated_tin_cable"
+    },
+    "B": {
+      "item": "industrial_age:battery"
+    }
+  },
+  "result": {
+    "id": "industrial_age:lv_energy_cell"
+  }
+}

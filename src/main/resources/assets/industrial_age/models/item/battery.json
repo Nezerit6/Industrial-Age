@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "industrial_age:item/battery"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "industrial_age:charge": 0.0
+      },
+      "model": "industrial_age:item/battery_0"
+    },
+    {
+      "predicate": {
+        "industrial_age:charge": 0.01
+      },
+      "model": "industrial_age:item/battery_1"
+    },
+    {
+      "predicate": {
+        "industrial_age:charge": 0.5
+      },
+      "model": "industrial_age:item/battery_2"
+    },
+    {
+      "predicate": {
+        "industrial_age:charge": 1.0
+      },
+      "model": "industrial_age:item/battery"
+    }
+  ]
+}

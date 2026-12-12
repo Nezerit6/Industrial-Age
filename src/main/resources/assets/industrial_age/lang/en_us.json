@@ -36,12 +36,17 @@
   "item.industrial_age.tin_nugget": "Tin Nugget",
   "block.industrial_age.solid_fuel_generator": "Solid Fuel Generator",
   "block.industrial_age.tin_cable": "Tin Cable",
+  "block.industrial_age.insulated_tin_cable": "Insulated Tin Cable",
   "block.industrial_age.copper_cable": "Copper Cable",
+  "block.industrial_age.insulated_copper_cable": "Insulated Copper Cable",
   "itemGroup.industrial_age": "Industrial Age",
   "block.industrial_age.lv_energy_cell": "LV Energy Cell",
   "block.industrial_age.machine_casing": "Machine Casing",
   "block.industrial_age.electric_furnace": "Electric Furnace",
   "gui.industrial_age.collect_experience": "Collect experience",
   "gui.industrial_age.stored": "Stored energy:",
-  "tooltip.industrial_age.energy": "%s / %s FE"
+  "tooltip.industrial_age.energy": "%s / %s FE",
+  "item.industrial_age.circuit": "Electronic Circuit",
+  "item.industrial_age.tin_casing": "Tin Item Casing",
+  "item.industrial_age.battery": "Battery"
 }

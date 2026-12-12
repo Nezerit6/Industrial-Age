@@ -40,7 +40,9 @@ public final class ModBlocks {
     public static final DeferredRegister.Blocks REGISTER = DeferredRegister.createBlocks(IndustrialAge.MODID);
 
     public static final DeferredBlock<CableBlock> TIN_CABLE = cable(CableType.TIN, MapColor.CLAY, SoundType.METAL);
+    public static final DeferredBlock<CableBlock> INSULATED_TIN_CABLE = cable(CableType.INSULATED_TIN, MapColor.COLOR_GRAY, SoundType.WOOL);
     public static final DeferredBlock<CableBlock> COPPER_CABLE = cable(CableType.COPPER, MapColor.COLOR_ORANGE, SoundType.METAL);
+    public static final DeferredBlock<CableBlock> INSULATED_COPPER_CABLE = cable(CableType.INSULATED_COPPER, MapColor.COLOR_GRAY, SoundType.WOOL);
 
     public static final DeferredBlock<SolidFuelGeneratorBlock> SOLID_FUEL_GENERATOR = REGISTER.registerBlock("solid_fuel_generator",
             SolidFuelGeneratorBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 6.0f)

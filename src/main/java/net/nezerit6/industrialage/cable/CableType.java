@@ -4,7 +4,9 @@ import net.minecraft.util.StringRepresentable;
 
 public enum CableType implements StringRepresentable {
     TIN("tin_cable", 4, 200, 32),
-    COPPER("copper_cable", 4, 200, 128);
+    INSULATED_TIN("insulated_tin_cable", 6, 200, 32),
+    COPPER("copper_cable", 4, 200, 128),
+    INSULATED_COPPER("insulated_copper_cable", 6, 200, 128);
 
     private final String name;
     private final int thickness;

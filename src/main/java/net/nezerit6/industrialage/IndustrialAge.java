@@ -19,6 +19,7 @@ import net.nezerit6.industrialage.registry.ModBlockEntities;
 import net.nezerit6.industrialage.registry.ModBlocks;
 import net.nezerit6.industrialage.registry.ModCapabilities;
 import net.nezerit6.industrialage.registry.ModCreativeTabs;
+import net.nezerit6.industrialage.registry.ModDataComponents;
 import net.nezerit6.industrialage.registry.ModItems;
 import net.nezerit6.industrialage.registry.ModMenus;
 import net.nezerit6.industrialage.registry.ModWorldgen;
@@ -32,6 +33,7 @@ public final class IndustrialAge {
         container.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
         ModBlocks.REGISTER.register(modBus);
         ModItems.REGISTER.register(modBus);
+        ModDataComponents.REGISTER.register(modBus);
         ModWorldgen.DECORATORS.register(modBus);
         ModWorldgen.FOLIAGE_PLACERS.register(modBus);
         ModWorldgen.TRUNK_PLACERS.register(modBus);

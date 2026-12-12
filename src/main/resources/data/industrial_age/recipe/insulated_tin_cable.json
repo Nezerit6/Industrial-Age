@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "industrial_age:tin_cable"
+    },
+    {
+      "item": "industrial_age:rubber"
+    }
+  ],
+  "result": {
+    "id": "industrial_age:insulated_tin_cable",
+    "count": 1
+  }
+}

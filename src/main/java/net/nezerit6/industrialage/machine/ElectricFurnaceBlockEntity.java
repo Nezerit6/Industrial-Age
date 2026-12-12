@@ -21,6 +21,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.nezerit6.industrialage.Config;
 import net.nezerit6.industrialage.energy.EnergyBuffer;
+import net.nezerit6.industrialage.energy.ItemCharging;
 import net.nezerit6.industrialage.energy.VoltageTier;
 import net.nezerit6.industrialage.energy.grid.EnergyNetManager;
 import net.nezerit6.industrialage.registry.ModBlockEntities;
@@ -41,7 +42,7 @@ public class ElectricFurnaceBlockEntity extends BlockEntity implements MenuProvi
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return slot == SLOT_INPUT && !result(stack).isEmpty();
+            return slot == SLOT_INPUT ? !result(stack).isEmpty() : slot == SLOT_BATTERY && ItemCharging.canDischarge(stack);
         }
     };
     private final IItemHandler automation = new IItemHandler() {
@@ -124,6 +125,9 @@ public class ElectricFurnaceBlockEntity extends BlockEntity implements MenuProvi
     }
 
     public void serverTick() {
+        if (ItemCharging.discharge(items.getStackInSlot(SLOT_BATTERY), energy, VoltageTier.LOW) > 0) {
+            setChanged();
+        }
         ItemStack result = result(items.getStackInSlot(SLOT_INPUT));
         ItemStack output = items.getStackInSlot(SLOT_OUTPUT);
         boolean fits = !result.isEmpty() && (output.isEmpty()

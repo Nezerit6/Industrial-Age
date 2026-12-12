@@ -9,6 +9,8 @@ import net.minecraft.world.item.SignItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.nezerit6.industrialage.IndustrialAge;
+import net.nezerit6.industrialage.energy.VoltageTier;
+import net.nezerit6.industrialage.item.BatteryItem;
 import net.nezerit6.industrialage.item.CraftingToolItem;
 import net.nezerit6.industrialage.rubber.RubberBoat;
 import net.nezerit6.industrialage.rubber.RubberItem;
@@ -51,13 +53,19 @@ public final class ModItems {
     public static final DeferredItem<TreetapItem> TREETAP = REGISTER.registerItem("treetap", TreetapItem::new, new Item.Properties().durability(16));
     public static final DeferredItem<Item> STICKY_RESIN = REGISTER.registerSimpleItem("sticky_resin");
     public static final DeferredItem<RubberItem> RUBBER = REGISTER.registerItem("rubber", RubberItem::new);
+    public static final DeferredItem<BatteryItem> BATTERY = REGISTER.registerItem("battery",
+            properties -> new BatteryItem(properties, 10_000, 100, VoltageTier.LOW));
+    public static final DeferredItem<Item> CIRCUIT = REGISTER.registerSimpleItem("circuit");
     public static final DeferredItem<Item> IRON_PLATE = REGISTER.registerSimpleItem("iron_plate");
     public static final DeferredItem<Item> COPPER_PLATE = REGISTER.registerSimpleItem("copper_plate");
     public static final DeferredItem<Item> TIN_PLATE = REGISTER.registerSimpleItem("tin_plate");
+    public static final DeferredItem<Item> TIN_CASING = REGISTER.registerSimpleItem("tin_casing");
     public static final DeferredItem<CraftingToolItem> IRON_FORGE_HAMMER = REGISTER.registerItem("iron_forge_hammer", properties -> new CraftingToolItem(properties, 80));
     public static final DeferredItem<CraftingToolItem> CUTTER = REGISTER.registerItem("cutter", properties -> new CraftingToolItem(properties, 60));
     public static final DeferredItem<BlockItem> TIN_CABLE = REGISTER.registerSimpleBlockItem(ModBlocks.TIN_CABLE);
+    public static final DeferredItem<BlockItem> INSULATED_TIN_CABLE = REGISTER.registerSimpleBlockItem(ModBlocks.INSULATED_TIN_CABLE);
     public static final DeferredItem<BlockItem> COPPER_CABLE = REGISTER.registerSimpleBlockItem(ModBlocks.COPPER_CABLE);
+    public static final DeferredItem<BlockItem> INSULATED_COPPER_CABLE = REGISTER.registerSimpleBlockItem(ModBlocks.INSULATED_COPPER_CABLE);
     public static final DeferredItem<BlockItem> MACHINE_CASING = REGISTER.registerSimpleBlockItem(ModBlocks.MACHINE_CASING);
     public static final DeferredItem<BlockItem> SOLID_FUEL_GENERATOR = REGISTER.registerSimpleBlockItem(ModBlocks.SOLID_FUEL_GENERATOR);
 

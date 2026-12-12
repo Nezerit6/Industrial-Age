@@ -1,6 +1,7 @@
 package net.nezerit6.industrialage.client;
 
 import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.item.ItemProperties;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -8,7 +9,9 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.nezerit6.industrialage.IndustrialAge;
+import net.nezerit6.industrialage.item.BatteryItem;
 import net.nezerit6.industrialage.registry.ModBlockEntities;
+import net.nezerit6.industrialage.registry.ModItems;
 import net.nezerit6.industrialage.registry.ModMenus;
 import net.nezerit6.industrialage.rubber.RubberWoodType;
 
@@ -21,7 +24,11 @@ public final class IndustrialAgeClient {
     }
 
     private static void clientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> Sheets.addWoodType(RubberWoodType.WOOD));
+        event.enqueueWork(() -> {
+            Sheets.addWoodType(RubberWoodType.WOOD);
+            ItemProperties.register(ModItems.BATTERY.get(), IndustrialAge.id("charge"),
+                    (stack, level, entity, seed) -> (float) BatteryItem.getStored(stack) / ModItems.BATTERY.get().getCapacity());
+        });
     }
 
     private static void registerScreens(RegisterMenuScreensEvent event) {

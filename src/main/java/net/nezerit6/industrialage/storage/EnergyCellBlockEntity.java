@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.nezerit6.industrialage.Config;
 import net.nezerit6.industrialage.energy.EnergyBuffer;
+import net.nezerit6.industrialage.energy.ItemCharging;
 import net.nezerit6.industrialage.energy.VoltageTier;
 import net.nezerit6.industrialage.energy.grid.EnergyNetManager;
 import net.nezerit6.industrialage.registry.ModBlockEntities;
@@ -37,7 +38,7 @@ public class EnergyCellBlockEntity extends BlockEntity implements MenuProvider {
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return false;
+            return slot == SLOT_CHARGE ? ItemCharging.canCharge(stack) : ItemCharging.canDischarge(stack);
         }
     };
 
@@ -65,6 +66,11 @@ public class EnergyCellBlockEntity extends BlockEntity implements MenuProvider {
 
     public void serverTick() {
         energy.resetTick();
+        long moved = ItemCharging.charge(items.getStackInSlot(SLOT_CHARGE), energy, VoltageTier.LOW)
+                + ItemCharging.discharge(items.getStackInSlot(SLOT_DISCHARGE), energy, VoltageTier.LOW);
+        if (moved > 0) {
+            setChanged();
+        }
         int fill = (int) (BAR_LENGTH * energy.getStored() / Math.max(1, energy.getCapacity()));
         if (fill != barFill) {
             barFill = fill;

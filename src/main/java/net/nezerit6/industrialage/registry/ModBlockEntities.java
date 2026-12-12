@@ -14,7 +14,8 @@ public final class ModBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> REGISTER = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, IndustrialAge.MODID);
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CableBlockEntity>> CABLE = REGISTER.register("cable",
-            () -> BlockEntityType.Builder.of(CableBlockEntity::new, ModBlocks.TIN_CABLE.get(), ModBlocks.COPPER_CABLE.get()).build(null));
+            () -> BlockEntityType.Builder.of(CableBlockEntity::new, ModBlocks.TIN_CABLE.get(), ModBlocks.INSULATED_TIN_CABLE.get(),
+                    ModBlocks.COPPER_CABLE.get(), ModBlocks.INSULATED_COPPER_CABLE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolidFuelGeneratorBlockEntity>> SOLID_FUEL_GENERATOR =
             REGISTER.register("solid_fuel_generator",
                     () -> BlockEntityType.Builder.of(SolidFuelGeneratorBlockEntity::new, ModBlocks.SOLID_FUEL_GENERATOR.get()).build(null));

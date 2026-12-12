@@ -18,6 +18,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.wrapper.RangedWrapper;
 import net.nezerit6.industrialage.Config;
 import net.nezerit6.industrialage.energy.EnergyBuffer;
+import net.nezerit6.industrialage.energy.ItemCharging;
 import net.nezerit6.industrialage.energy.VoltageTier;
 import net.nezerit6.industrialage.energy.grid.EnergyNetManager;
 import net.nezerit6.industrialage.machine.MachineBlock;
@@ -38,7 +39,7 @@ public class SolidFuelGeneratorBlockEntity extends BlockEntity implements MenuPr
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return slot == SLOT_FUEL && isFuel(stack);
+            return slot == SLOT_FUEL ? isFuel(stack) : slot == SLOT_CHARGE && ItemCharging.canCharge(stack);
         }
     };
     private final IItemHandler automation = new RangedWrapper(items, SLOT_FUEL, SLOT_FUEL + 1) {
@@ -80,6 +81,9 @@ public class SolidFuelGeneratorBlockEntity extends BlockEntity implements MenuPr
         if (burnTime > 0) {
             burnTime--;
             energy.generate(output);
+            setChanged();
+        }
+        if (ItemCharging.charge(items.getStackInSlot(SLOT_CHARGE), energy, VoltageTier.LOW) > 0) {
             setChanged();
         }
         boolean lit = burnTime > 0;
