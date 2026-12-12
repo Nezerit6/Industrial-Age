@@ -3,18 +3,24 @@ package net.nezerit6.industrialage.cable;
 import net.minecraft.util.StringRepresentable;
 
 public enum CableType implements StringRepresentable {
-    TIN("tin_cable", 4);
+    TIN("tin_cable", 4, 200);
 
     private final String name;
     private final int thickness;
+    private final int milliLoss;
 
-    CableType(String name, int thickness) {
+    CableType(String name, int thickness, int milliLoss) {
         this.name = name;
         this.thickness = thickness;
+        this.milliLoss = milliLoss;
     }
 
     public int thickness() {
         return thickness;
+    }
+
+    public int milliLoss() {
+        return milliLoss;
     }
 
     @Override

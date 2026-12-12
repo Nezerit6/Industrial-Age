@@ -25,6 +25,6 @@ public final class EnergyNetwork {
         return routes.getOrDefault(source, List.of());
     }
 
-    public record Route(BlockPos sink, IEnergyHandler handler, int length) {
+    public record Route(BlockPos sink, IEnergyHandler handler, long loss) {
     }
 }

@@ -21,6 +21,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.PriorityQueue;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -78,10 +79,14 @@ public final class EnergyNetManager {
             long left = source.extract(Long.MAX_VALUE, true);
             int offset = shuffle && routes.size() > 1 ? level.random.nextInt(routes.size()) : 0;
             for (int i = 0; i < routes.size() && left > 0; i++) {
-                long accepted = routes.get((offset + i) % routes.size()).handler().receive(left, false);
+                EnergyNetwork.Route route = routes.get((offset + i) % routes.size());
+                if (left <= route.loss()) {
+                    continue;
+                }
+                long accepted = route.handler().receive(left - route.loss(), false);
                 if (accepted > 0) {
-                    source.extract(accepted, false);
-                    left -= accepted;
+                    source.extract(accepted + route.loss(), false);
+                    left -= accepted + route.loss();
                 }
             }
         }
@@ -91,41 +96,49 @@ public final class EnergyNetManager {
         for (Map.Entry<BlockPos, IEnergyHandler> entry : network.machines.entrySet()) {
             BlockPos start = entry.getKey();
             IEnergyHandler source = entry.getValue();
-            Map<BlockPos, Integer> length = new HashMap<>();
+            Map<BlockPos, Long> loss = new HashMap<>();
+            Set<BlockPos> done = new HashSet<>();
+            PriorityQueue<Map.Entry<BlockPos, Long>> queue = new PriorityQueue<>(Map.Entry.comparingByValue());
             List<EnergyNetwork.Route> routes = new ArrayList<>();
-            ArrayDeque<BlockPos> queue = new ArrayDeque<>();
             for (Direction dir : Direction.values()) {
                 if (source.canEmitTo(dir)) {
-                    visit(network, start.relative(dir), dir, 0, source, length, routes, queue);
+                    reach(network, start.relative(dir), dir, 0, source, loss, routes, queue);
                 }
             }
             while (!queue.isEmpty()) {
-                BlockPos pos = queue.poll();
+                Map.Entry<BlockPos, Long> next = queue.poll();
+                BlockPos pos = next.getKey();
+                if (!done.add(pos)) {
+                    continue;
+                }
+                long total = next.getValue() + network.cables.get(pos).milliLoss();
                 for (Direction dir : Direction.values()) {
-                    visit(network, pos.relative(dir), dir, length.get(pos) + 1, source, length, routes, queue);
+                    reach(network, pos.relative(dir), dir, total, source, loss, routes, queue);
                 }
             }
             if (!routes.isEmpty()) {
-                routes.sort(Comparator.comparingInt(EnergyNetwork.Route::length));
+                routes.sort(Comparator.comparingLong(EnergyNetwork.Route::loss));
                 network.routes.put(start, routes);
             }
         }
     }
 
-    private void visit(EnergyNetwork network, BlockPos pos, Direction dir, int distance, IEnergyHandler source,
-                       Map<BlockPos, Integer> length, List<EnergyNetwork.Route> routes, ArrayDeque<BlockPos> queue) {
-        if (length.containsKey(pos)) {
+    private void reach(EnergyNetwork network, BlockPos pos, Direction dir, long milliLoss, IEnergyHandler source,
+                       Map<BlockPos, Long> loss, List<EnergyNetwork.Route> routes, PriorityQueue<Map.Entry<BlockPos, Long>> queue) {
+        Long known = loss.get(pos);
+        if (known != null && known <= milliLoss) {
             return;
         }
         if (network.cables.containsKey(pos)) {
-            length.put(pos, distance);
-            queue.add(pos);
+            loss.put(pos, milliLoss);
+            queue.add(Map.entry(pos, milliLoss));
             return;
         }
         IEnergyHandler sink = network.machines.get(pos);
         if (sink != null && sink != source && sink.canReceiveFrom(dir.getOpposite())) {
-            length.put(pos, distance);
-            routes.add(new EnergyNetwork.Route(pos, sink, distance));
+            loss.put(pos, milliLoss);
+            routes.removeIf(route -> route.sink().equals(pos));
+            routes.add(new EnergyNetwork.Route(pos, sink, milliLoss / 1000));
         }
     }
 
