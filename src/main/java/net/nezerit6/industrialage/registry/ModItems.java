@@ -10,6 +10,7 @@ public final class ModItems {
 
     public static final DeferredItem<BlockItem> TIN_CABLE = REGISTER.registerSimpleBlockItem(ModBlocks.TIN_CABLE);
     public static final DeferredItem<BlockItem> COPPER_CABLE = REGISTER.registerSimpleBlockItem(ModBlocks.COPPER_CABLE);
+    public static final DeferredItem<BlockItem> MACHINE_CASING = REGISTER.registerSimpleBlockItem(ModBlocks.MACHINE_CASING);
     public static final DeferredItem<BlockItem> SOLID_FUEL_GENERATOR = REGISTER.registerSimpleBlockItem(ModBlocks.SOLID_FUEL_GENERATOR);
 
     public static final DeferredItem<BlockItem> ELECTRIC_FURNACE = REGISTER.registerSimpleBlockItem(ModBlocks.ELECTRIC_FURNACE);

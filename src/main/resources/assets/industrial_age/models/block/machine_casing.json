@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "industrial_age:block/machine/machine_top",
+    "bottom": "industrial_age:block/machine/machine_bottom",
+    "side": "industrial_age:block/machine/machine_side"
+  }
+}

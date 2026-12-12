@@ -2,6 +2,9 @@ package net.nezerit6.industrialage.energy.grid;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -27,11 +30,14 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 public final class EnergyNetManager {
+    private static final float EXPLOSION_POWER = 2.5f;
     private static final Map<ServerLevel, EnergyNetManager> MANAGERS = new WeakHashMap<>();
 
     private final ServerLevel level;
     private final Set<BlockPos> dirty = new HashSet<>();
     private final Map<BlockPos, EnergyNetwork> byPos = new HashMap<>();
+    private final Set<BlockPos> burning = new HashSet<>();
+    private final Set<BlockPos> exploding = new HashSet<>();
     private final Set<EnergyNetwork> networks = Collections.newSetFromMap(new IdentityHashMap<>());
 
     private EnergyNetManager(ServerLevel level) {
@@ -69,6 +75,7 @@ public final class EnergyNetManager {
         for (EnergyNetwork network : networks) {
             distribute(network);
         }
+        overload();
     }
 
     private void distribute(EnergyNetwork network) {
@@ -83,13 +90,50 @@ public final class EnergyNetManager {
                 if (left <= route.loss()) {
                     continue;
                 }
-                long accepted = route.handler().receive(left - route.loss(), false);
+                if (burn(network, route, left)) {
+                    continue;
+                }
+                long packet = left - route.loss();
+                long accepted = route.handler().receive(packet, false);
                 if (accepted > 0) {
                     source.extract(accepted + route.loss(), false);
                     left -= accepted + route.loss();
+                    if (packet > route.handler().getInputTier().maxVoltage()) {
+                        exploding.add(route.sink());
+                    }
                 }
             }
         }
+    }
+
+    private boolean burn(EnergyNetwork network, EnergyNetwork.Route route, long packet) {
+        boolean burnt = false;
+        for (BlockPos pos : route.path()) {
+            if (packet > network.cables.get(pos).capacity()) {
+                burning.add(pos);
+                burnt = true;
+            }
+        }
+        return burnt;
+    }
+
+    private void overload() {
+        for (BlockPos pos : burning) {
+            if (level.getBlockEntity(pos) instanceof CableBlockEntity) {
+                level.removeBlock(pos, false);
+                level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5f, 2.6f);
+                level.sendParticles(ParticleTypes.LARGE_SMOKE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 8, 0.25, 0.25, 0.25, 0);
+            }
+        }
+        exploding.removeAll(burning);
+        for (BlockPos pos : exploding) {
+            if (!level.getBlockState(pos).isAir()) {
+                level.removeBlock(pos, false);
+                level.explode(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, EXPLOSION_POWER, Level.ExplosionInteraction.BLOCK);
+            }
+        }
+        burning.clear();
+        exploding.clear();
     }
 
     private void findRoutes(EnergyNetwork network) {
@@ -97,12 +141,13 @@ public final class EnergyNetManager {
             BlockPos start = entry.getKey();
             IEnergyHandler source = entry.getValue();
             Map<BlockPos, Long> loss = new HashMap<>();
+            Map<BlockPos, BlockPos> parent = new HashMap<>();
             Set<BlockPos> done = new HashSet<>();
             PriorityQueue<Map.Entry<BlockPos, Long>> queue = new PriorityQueue<>(Map.Entry.comparingByValue());
             List<EnergyNetwork.Route> routes = new ArrayList<>();
             for (Direction dir : Direction.values()) {
                 if (source.canEmitTo(dir)) {
-                    reach(network, start.relative(dir), dir, 0, source, loss, routes, queue);
+                    reach(network, null, start.relative(dir), dir, 0, source, loss, parent, routes, queue);
                 }
             }
             while (!queue.isEmpty()) {
@@ -113,7 +158,7 @@ public final class EnergyNetManager {
                 }
                 long total = next.getValue() + network.cables.get(pos).milliLoss();
                 for (Direction dir : Direction.values()) {
-                    reach(network, pos.relative(dir), dir, total, source, loss, routes, queue);
+                    reach(network, pos, pos.relative(dir), dir, total, source, loss, parent, routes, queue);
                 }
             }
             if (!routes.isEmpty()) {
@@ -123,22 +168,32 @@ public final class EnergyNetManager {
         }
     }
 
-    private void reach(EnergyNetwork network, BlockPos pos, Direction dir, long milliLoss, IEnergyHandler source,
-                       Map<BlockPos, Long> loss, List<EnergyNetwork.Route> routes, PriorityQueue<Map.Entry<BlockPos, Long>> queue) {
+    private void reach(EnergyNetwork network, @Nullable BlockPos from, BlockPos pos, Direction dir, long milliLoss, IEnergyHandler source,
+                       Map<BlockPos, Long> loss, Map<BlockPos, BlockPos> parent, List<EnergyNetwork.Route> routes,
+                       PriorityQueue<Map.Entry<BlockPos, Long>> queue) {
         Long known = loss.get(pos);
         if (known != null && known <= milliLoss) {
             return;
         }
         if (network.cables.containsKey(pos)) {
             loss.put(pos, milliLoss);
+            if (from == null) {
+                parent.remove(pos);
+            } else {
+                parent.put(pos, from);
+            }
             queue.add(Map.entry(pos, milliLoss));
             return;
         }
         IEnergyHandler sink = network.machines.get(pos);
         if (sink != null && sink != source && sink.canReceiveFrom(dir.getOpposite())) {
             loss.put(pos, milliLoss);
+            List<BlockPos> path = new ArrayList<>();
+            for (BlockPos cable = from; cable != null; cable = parent.get(cable)) {
+                path.add(cable);
+            }
             routes.removeIf(route -> route.sink().equals(pos));
-            routes.add(new EnergyNetwork.Route(pos, sink, milliLoss / 1000));
+            routes.add(new EnergyNetwork.Route(pos, sink, milliLoss / 1000, List.copyOf(path)));
         }
     }
 

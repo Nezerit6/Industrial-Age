@@ -1,5 +1,6 @@
 package net.nezerit6.industrialage.registry;
 
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -23,6 +24,9 @@ public final class ModBlocks {
     public static final DeferredBlock<SolidFuelGeneratorBlock> SOLID_FUEL_GENERATOR = REGISTER.registerBlock("solid_fuel_generator",
             SolidFuelGeneratorBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 6.0f)
                     .sound(SoundType.METAL).lightLevel(state -> state.getValue(MachineBlock.LIT) ? 13 : 0));
+
+    public static final DeferredBlock<Block> MACHINE_CASING = REGISTER.registerSimpleBlock("machine_casing",
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 6.0f).sound(SoundType.METAL));
 
     public static final DeferredBlock<ElectricFurnaceBlock> ELECTRIC_FURNACE = REGISTER.registerBlock("electric_furnace",
             ElectricFurnaceBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 6.0f).sound(SoundType.METAL));
