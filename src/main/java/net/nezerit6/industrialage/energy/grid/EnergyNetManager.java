@@ -14,10 +14,13 @@ import net.nezerit6.industrialage.energy.IEnergyHandler;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -61,6 +64,68 @@ public final class EnergyNetManager {
     private void tick() {
         if (!dirty.isEmpty()) {
             rebuild();
+        }
+        for (EnergyNetwork network : networks) {
+            distribute(network);
+        }
+    }
+
+    private void distribute(EnergyNetwork network) {
+        boolean shuffle = (level.getGameTime() & 3) != 0;
+        for (Map.Entry<BlockPos, List<EnergyNetwork.Route>> entry : network.routes.entrySet()) {
+            IEnergyHandler source = network.machines.get(entry.getKey());
+            List<EnergyNetwork.Route> routes = entry.getValue();
+            long left = source.extract(Long.MAX_VALUE, true);
+            int offset = shuffle && routes.size() > 1 ? level.random.nextInt(routes.size()) : 0;
+            for (int i = 0; i < routes.size() && left > 0; i++) {
+                long accepted = routes.get((offset + i) % routes.size()).handler().receive(left, false);
+                if (accepted > 0) {
+                    source.extract(accepted, false);
+                    left -= accepted;
+                }
+            }
+        }
+    }
+
+    private void findRoutes(EnergyNetwork network) {
+        for (Map.Entry<BlockPos, IEnergyHandler> entry : network.machines.entrySet()) {
+            BlockPos start = entry.getKey();
+            IEnergyHandler source = entry.getValue();
+            Map<BlockPos, Integer> length = new HashMap<>();
+            List<EnergyNetwork.Route> routes = new ArrayList<>();
+            ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+            for (Direction dir : Direction.values()) {
+                if (source.canEmitTo(dir)) {
+                    visit(network, start.relative(dir), dir, 0, source, length, routes, queue);
+                }
+            }
+            while (!queue.isEmpty()) {
+                BlockPos pos = queue.poll();
+                for (Direction dir : Direction.values()) {
+                    visit(network, pos.relative(dir), dir, length.get(pos) + 1, source, length, routes, queue);
+                }
+            }
+            if (!routes.isEmpty()) {
+                routes.sort(Comparator.comparingInt(EnergyNetwork.Route::length));
+                network.routes.put(start, routes);
+            }
+        }
+    }
+
+    private void visit(EnergyNetwork network, BlockPos pos, Direction dir, int distance, IEnergyHandler source,
+                       Map<BlockPos, Integer> length, List<EnergyNetwork.Route> routes, ArrayDeque<BlockPos> queue) {
+        if (length.containsKey(pos)) {
+            return;
+        }
+        if (network.cables.containsKey(pos)) {
+            length.put(pos, distance);
+            queue.add(pos);
+            return;
+        }
+        IEnergyHandler sink = network.machines.get(pos);
+        if (sink != null && sink != source && sink.canReceiveFrom(dir.getOpposite())) {
+            length.put(pos, distance);
+            routes.add(new EnergyNetwork.Route(pos, sink, distance));
         }
     }
 
@@ -121,6 +186,7 @@ public final class EnergyNetManager {
         }
         network.nodes.retainAll(byPos.keySet());
         if (!network.nodes.isEmpty()) {
+            findRoutes(network);
             networks.add(network);
         }
     }
