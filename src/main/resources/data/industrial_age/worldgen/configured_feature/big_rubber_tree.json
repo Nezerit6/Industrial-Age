@@ -1,0 +1,60 @@
+{
+  "type": "minecraft:tree",
+  "config": {
+    "ignore_vines": true,
+    "force_dirt": false,
+    "dirt_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:dirt"
+      }
+    },
+    "trunk_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "industrial_age:rubber_log",
+        "Properties": {
+          "axis": "y",
+          "resin": "none",
+          "facing": "north"
+        }
+      }
+    },
+    "trunk_placer": {
+      "type": "industrial_age:rubber_trunk_placer",
+      "base_height": 6,
+      "height_rand_a": 1,
+      "height_rand_b": 0
+    },
+    "foliage_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "industrial_age:rubber_leaves",
+        "Properties": {
+          "distance": "7",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      }
+    },
+    "foliage_placer": {
+      "type": "industrial_age:rubber_crown_foliage_placer",
+      "radius": 2,
+      "offset": 0
+    },
+    "minimum_size": {
+      "type": "minecraft:two_layers_feature_size",
+      "limit": 1,
+      "lower_size": 0,
+      "upper_size": 1
+    },
+    "decorators": [
+      {
+        "type": "industrial_age:resin_tap",
+        "max_height": 3,
+        "min_count": 1,
+        "max_count": 2
+      }
+    ]
+  }
+}

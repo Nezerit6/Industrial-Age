@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button",
+  "textures": {
+    "texture": "industrial_age:block/rubber_planks"
+  }
+}

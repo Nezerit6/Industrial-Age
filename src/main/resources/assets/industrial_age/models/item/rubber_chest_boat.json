@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "industrial_age:item/rubber_chest_boat"
+  }
+}

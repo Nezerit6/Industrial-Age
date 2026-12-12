@@ -1,19 +1,27 @@
 package net.nezerit6.industrialage.client;
 
+import net.minecraft.client.renderer.Sheets;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.nezerit6.industrialage.IndustrialAge;
 import net.nezerit6.industrialage.registry.ModBlockEntities;
 import net.nezerit6.industrialage.registry.ModMenus;
+import net.nezerit6.industrialage.rubber.RubberWoodType;
 
 @Mod(value = IndustrialAge.MODID, dist = Dist.CLIENT)
 public final class IndustrialAgeClient {
     public IndustrialAgeClient(IEventBus modBus) {
         modBus.addListener(IndustrialAgeClient::registerScreens);
         modBus.addListener(IndustrialAgeClient::registerRenderers);
+        modBus.addListener(IndustrialAgeClient::clientSetup);
+    }
+
+    private static void clientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> Sheets.addWoodType(RubberWoodType.WOOD));
     }
 
     private static void registerScreens(RegisterMenuScreensEvent event) {

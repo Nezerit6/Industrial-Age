@@ -1,11 +1,17 @@
 package net.nezerit6.industrialage.registry;
 
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.BoatItem;
+import net.minecraft.world.item.DoubleHighBlockItem;
+import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SignItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.nezerit6.industrialage.IndustrialAge;
 import net.nezerit6.industrialage.item.CraftingToolItem;
+import net.nezerit6.industrialage.rubber.RubberBoat;
+import net.nezerit6.industrialage.rubber.RubberItem;
 import net.nezerit6.industrialage.rubber.TreetapItem;
 
 public final class ModItems {
@@ -24,11 +30,27 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> RUBBER_PLANKS = REGISTER.registerSimpleBlockItem(ModBlocks.RUBBER_PLANKS);
     public static final DeferredItem<BlockItem> RUBBER_STAIRS = REGISTER.registerSimpleBlockItem(ModBlocks.RUBBER_STAIRS);
     public static final DeferredItem<BlockItem> RUBBER_SLAB = REGISTER.registerSimpleBlockItem(ModBlocks.RUBBER_SLAB);
+    public static final DeferredItem<BlockItem> RUBBER_FENCE = REGISTER.registerSimpleBlockItem(ModBlocks.RUBBER_FENCE);
+    public static final DeferredItem<BlockItem> RUBBER_FENCE_GATE = REGISTER.registerSimpleBlockItem(ModBlocks.RUBBER_FENCE_GATE);
+    public static final DeferredItem<DoubleHighBlockItem> RUBBER_DOOR = REGISTER.registerItem("rubber_door",
+            properties -> new DoubleHighBlockItem(ModBlocks.RUBBER_DOOR.get(), properties));
+    public static final DeferredItem<BlockItem> RUBBER_TRAPDOOR = REGISTER.registerSimpleBlockItem(ModBlocks.RUBBER_TRAPDOOR);
+    public static final DeferredItem<SignItem> RUBBER_SIGN = REGISTER.registerItem("rubber_sign",
+            properties -> new SignItem(properties, ModBlocks.RUBBER_SIGN.get(), ModBlocks.RUBBER_WALL_SIGN.get()), new Item.Properties().stacksTo(16));
+    public static final DeferredItem<HangingSignItem> RUBBER_HANGING_SIGN = REGISTER.registerItem("rubber_hanging_sign",
+            properties -> new HangingSignItem(ModBlocks.RUBBER_HANGING_SIGN.get(), ModBlocks.RUBBER_WALL_HANGING_SIGN.get(), properties),
+            new Item.Properties().stacksTo(16));
+    public static final DeferredItem<BoatItem> RUBBER_BOAT = REGISTER.registerItem("rubber_boat",
+            properties -> new BoatItem(false, RubberBoat.TYPE.getValue(), properties), new Item.Properties().stacksTo(1));
+    public static final DeferredItem<BoatItem> RUBBER_CHEST_BOAT = REGISTER.registerItem("rubber_chest_boat",
+            properties -> new BoatItem(true, RubberBoat.TYPE.getValue(), properties), new Item.Properties().stacksTo(1));
+    public static final DeferredItem<BlockItem> RUBBER_BUTTON = REGISTER.registerSimpleBlockItem(ModBlocks.RUBBER_BUTTON);
+    public static final DeferredItem<BlockItem> RUBBER_PRESSURE_PLATE = REGISTER.registerSimpleBlockItem(ModBlocks.RUBBER_PRESSURE_PLATE);
     public static final DeferredItem<BlockItem> RUBBER_LEAVES = REGISTER.registerSimpleBlockItem(ModBlocks.RUBBER_LEAVES);
     public static final DeferredItem<BlockItem> RUBBER_SAPLING = REGISTER.registerSimpleBlockItem(ModBlocks.RUBBER_SAPLING);
     public static final DeferredItem<TreetapItem> TREETAP = REGISTER.registerItem("treetap", TreetapItem::new, new Item.Properties().durability(16));
     public static final DeferredItem<Item> STICKY_RESIN = REGISTER.registerSimpleItem("sticky_resin");
-    public static final DeferredItem<Item> RUBBER = REGISTER.registerSimpleItem("rubber");
+    public static final DeferredItem<RubberItem> RUBBER = REGISTER.registerItem("rubber", RubberItem::new);
     public static final DeferredItem<Item> IRON_PLATE = REGISTER.registerSimpleItem("iron_plate");
     public static final DeferredItem<Item> COPPER_PLATE = REGISTER.registerSimpleItem("copper_plate");
     public static final DeferredItem<Item> TIN_PLATE = REGISTER.registerSimpleItem("tin_plate");

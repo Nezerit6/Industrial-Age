@@ -3,13 +3,23 @@ package net.nezerit6.industrialage.registry;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.CeilingHangingSignBlock;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.StandingSignBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.WallHangingSignBlock;
+import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -23,6 +33,7 @@ import net.nezerit6.industrialage.machine.ElectricFurnaceBlock;
 import net.nezerit6.industrialage.machine.MachineBlock;
 import net.nezerit6.industrialage.rubber.RubberLogBlock;
 import net.nezerit6.industrialage.rubber.RubberWoodBlock;
+import net.nezerit6.industrialage.rubber.RubberWoodType;
 import net.nezerit6.industrialage.storage.EnergyCellBlock;
 
 public final class ModBlocks {
@@ -65,6 +76,29 @@ public final class ModBlocks {
             BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_STAIRS).mapColor(MapColor.SAND));
     public static final DeferredBlock<SlabBlock> RUBBER_SLAB = REGISTER.registerBlock("rubber_slab", SlabBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB).mapColor(MapColor.SAND));
+    public static final DeferredBlock<FenceBlock> RUBBER_FENCE = REGISTER.registerBlock("rubber_fence", FenceBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE).mapColor(MapColor.SAND));
+    public static final DeferredBlock<FenceGateBlock> RUBBER_FENCE_GATE = REGISTER.registerBlock("rubber_fence_gate",
+            properties -> new FenceGateBlock(RubberWoodType.WOOD, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE_GATE).mapColor(MapColor.SAND));
+    public static final DeferredBlock<DoorBlock> RUBBER_DOOR = REGISTER.registerBlock("rubber_door",
+            properties -> new DoorBlock(RubberWoodType.BLOCK_SET, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_DOOR).mapColor(MapColor.SAND));
+    public static final DeferredBlock<TrapDoorBlock> RUBBER_TRAPDOOR = REGISTER.registerBlock("rubber_trapdoor",
+            properties -> new TrapDoorBlock(RubberWoodType.BLOCK_SET, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_TRAPDOOR).mapColor(MapColor.SAND));
+    public static final DeferredBlock<StandingSignBlock> RUBBER_SIGN = REGISTER.registerBlock("rubber_sign",
+            properties -> new StandingSignBlock(RubberWoodType.WOOD, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN).mapColor(MapColor.SAND));
+    public static final DeferredBlock<WallSignBlock> RUBBER_WALL_SIGN = REGISTER.registerBlock("rubber_wall_sign",
+            properties -> new WallSignBlock(RubberWoodType.WOOD, properties),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN).mapColor(MapColor.SAND).lootFrom(RUBBER_SIGN));
+    public static final DeferredBlock<CeilingHangingSignBlock> RUBBER_HANGING_SIGN = REGISTER.registerBlock("rubber_hanging_sign",
+            properties -> new CeilingHangingSignBlock(RubberWoodType.WOOD, properties),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_HANGING_SIGN).mapColor(MapColor.SAND));
+    public static final DeferredBlock<WallHangingSignBlock> RUBBER_WALL_HANGING_SIGN = REGISTER.registerBlock("rubber_wall_hanging_sign",
+            properties -> new WallHangingSignBlock(RubberWoodType.WOOD, properties),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).mapColor(MapColor.SAND).lootFrom(RUBBER_HANGING_SIGN));
+    public static final DeferredBlock<ButtonBlock> RUBBER_BUTTON = REGISTER.registerBlock("rubber_button",
+            properties -> new ButtonBlock(RubberWoodType.BLOCK_SET, 30, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_BUTTON));
+    public static final DeferredBlock<PressurePlateBlock> RUBBER_PRESSURE_PLATE = REGISTER.registerBlock("rubber_pressure_plate",
+            properties -> new PressurePlateBlock(RubberWoodType.BLOCK_SET, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PRESSURE_PLATE).mapColor(MapColor.SAND));
 
     public static final DeferredBlock<Block> MACHINE_CASING = REGISTER.registerSimpleBlock("machine_casing",
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 6.0f).sound(SoundType.METAL));
