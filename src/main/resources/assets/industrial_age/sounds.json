@@ -1,0 +1,8 @@
+{
+  "item.wrench.use": {
+    "subtitle": "subtitles.industrial_age.item.wrench.use",
+    "sounds": [
+      "industrial_age:item/wrench/use"
+    ]
+  }
+}

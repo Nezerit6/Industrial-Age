@@ -22,6 +22,7 @@ import net.nezerit6.industrialage.registry.ModCreativeTabs;
 import net.nezerit6.industrialage.registry.ModDataComponents;
 import net.nezerit6.industrialage.registry.ModItems;
 import net.nezerit6.industrialage.registry.ModMenus;
+import net.nezerit6.industrialage.registry.ModSounds;
 import net.nezerit6.industrialage.registry.ModWorldgen;
 import net.nezerit6.industrialage.rubber.RubberBoat;
 
@@ -39,6 +40,7 @@ public final class IndustrialAge {
         ModWorldgen.TRUNK_PLACERS.register(modBus);
         ModBlockEntities.REGISTER.register(modBus);
         ModMenus.REGISTER.register(modBus);
+        ModSounds.REGISTER.register(modBus);
         ModCreativeTabs.REGISTER.register(modBus);
         modBus.addListener(ModCapabilities::register);
         modBus.addListener(MenuSyncPayload::register);

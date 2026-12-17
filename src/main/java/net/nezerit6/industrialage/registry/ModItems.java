@@ -12,6 +12,7 @@ import net.nezerit6.industrialage.IndustrialAge;
 import net.nezerit6.industrialage.energy.VoltageTier;
 import net.nezerit6.industrialage.item.BatteryItem;
 import net.nezerit6.industrialage.item.CraftingToolItem;
+import net.nezerit6.industrialage.item.WrenchItem;
 import net.nezerit6.industrialage.rubber.RubberBoat;
 import net.nezerit6.industrialage.rubber.RubberItem;
 import net.nezerit6.industrialage.rubber.TreetapItem;
@@ -23,6 +24,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> DEEPSLATE_TIN_ORE = REGISTER.registerSimpleBlockItem(ModBlocks.DEEPSLATE_TIN_ORE);
     public static final DeferredItem<Item> RAW_TIN = REGISTER.registerSimpleItem("raw_tin");
     public static final DeferredItem<Item> TIN_INGOT = REGISTER.registerSimpleItem("tin_ingot");
+    public static final DeferredItem<Item> BRONZE_INGOT = REGISTER.registerSimpleItem("bronze_ingot");
     public static final DeferredItem<Item> TIN_NUGGET = REGISTER.registerSimpleItem("tin_nugget");
     public static final DeferredItem<BlockItem> TIN_BLOCK = REGISTER.registerSimpleBlockItem(ModBlocks.TIN_BLOCK);
     public static final DeferredItem<BlockItem> RUBBER_LOG = REGISTER.registerSimpleBlockItem(ModBlocks.RUBBER_LOG);
@@ -61,6 +63,7 @@ public final class ModItems {
     public static final DeferredItem<Item> TIN_PLATE = REGISTER.registerSimpleItem("tin_plate");
     public static final DeferredItem<Item> TIN_CASING = REGISTER.registerSimpleItem("tin_casing");
     public static final DeferredItem<CraftingToolItem> IRON_FORGE_HAMMER = REGISTER.registerItem("iron_forge_hammer", properties -> new CraftingToolItem(properties, 80));
+    public static final DeferredItem<WrenchItem> WRENCH = REGISTER.registerItem("wrench", WrenchItem::new);
     public static final DeferredItem<CraftingToolItem> CUTTER = REGISTER.registerItem("cutter", properties -> new CraftingToolItem(properties, 60));
     public static final DeferredItem<BlockItem> TIN_CABLE = REGISTER.registerSimpleBlockItem(ModBlocks.TIN_CABLE);
     public static final DeferredItem<BlockItem> INSULATED_TIN_CABLE = REGISTER.registerSimpleBlockItem(ModBlocks.INSULATED_TIN_CABLE);
