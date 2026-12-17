@@ -8,6 +8,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.nezerit6.industrialage.IndustrialAge;
 import net.nezerit6.industrialage.generator.SolidFuelGeneratorMenu;
 import net.nezerit6.industrialage.machine.ElectricFurnaceMenu;
+import net.nezerit6.industrialage.machine.MaceratorMenu;
 import net.nezerit6.industrialage.storage.EnergyCellMenu;
 
 public final class ModMenus {
@@ -19,6 +20,8 @@ public final class ModMenus {
             REGISTER.register("energy_cell", () -> IMenuTypeExtension.create(EnergyCellMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<ElectricFurnaceMenu>> ELECTRIC_FURNACE =
             REGISTER.register("electric_furnace", () -> IMenuTypeExtension.create(ElectricFurnaceMenu::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<MaceratorMenu>> MACERATOR =
+            REGISTER.register("macerator", () -> IMenuTypeExtension.create(MaceratorMenu::new));
 
     private ModMenus() {
     }

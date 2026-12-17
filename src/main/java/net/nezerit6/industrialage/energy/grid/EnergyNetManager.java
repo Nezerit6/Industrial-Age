@@ -14,6 +14,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.nezerit6.industrialage.cable.CableBlockEntity;
 import net.nezerit6.industrialage.energy.EnergyCapabilities;
 import net.nezerit6.industrialage.energy.IEnergyHandler;
+import net.nezerit6.industrialage.registry.ModSounds;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayDeque;
@@ -129,6 +130,7 @@ public final class EnergyNetManager {
         for (BlockPos pos : exploding) {
             if (!level.getBlockState(pos).isAir()) {
                 level.removeBlock(pos, false);
+                level.playSound(null, pos, ModSounds.MACHINE_OVERLOAD.get(), SoundSource.BLOCKS, 1, 1);
                 level.explode(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, EXPLOSION_POWER, Level.ExplosionInteraction.BLOCK);
             }
         }

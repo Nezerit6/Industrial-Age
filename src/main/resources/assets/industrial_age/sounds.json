@@ -4,5 +4,35 @@
     "sounds": [
       "industrial_age:item/wrench/use"
     ]
+  },
+  "block.macerator.loop": {
+    "subtitle": "subtitles.industrial_age.block.macerator.loop",
+    "sounds": [
+      "industrial_age:block/macerator/loop"
+    ]
+  },
+  "block.electric_furnace.loop": {
+    "subtitle": "subtitles.industrial_age.block.electric_furnace.loop",
+    "sounds": [
+      "industrial_age:block/electric_furnace/loop"
+    ]
+  },
+  "block.generator.loop": {
+    "subtitle": "subtitles.industrial_age.block.generator.loop",
+    "sounds": [
+      "industrial_age:block/generator/loop"
+    ]
+  },
+  "block.machine.interrupt": {
+    "subtitle": "subtitles.industrial_age.block.machine.interrupt",
+    "sounds": [
+      "industrial_age:block/machine/interrupt"
+    ]
+  },
+  "block.machine.overload": {
+    "subtitle": "subtitles.industrial_age.block.machine.overload",
+    "sounds": [
+      "industrial_age:block/machine/overload"
+    ]
   }
 }

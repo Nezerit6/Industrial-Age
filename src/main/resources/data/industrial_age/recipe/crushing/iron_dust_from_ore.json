@@ -1,0 +1,10 @@
+{
+  "type": "industrial_age:crushing",
+  "ingredient": {
+    "tag": "c:ores/iron"
+  },
+  "result": {
+    "id": "industrial_age:iron_dust",
+    "count": 2
+  }
+}

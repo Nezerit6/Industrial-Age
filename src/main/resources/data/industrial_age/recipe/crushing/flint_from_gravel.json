@@ -1,0 +1,10 @@
+{
+  "type": "industrial_age:crushing",
+  "ingredient": {
+    "item": "minecraft:gravel"
+  },
+  "result": {
+    "id": "minecraft:flint",
+    "count": 1
+  }
+}

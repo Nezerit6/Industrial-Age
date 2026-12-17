@@ -9,7 +9,9 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.nezerit6.industrialage.client.MachineSound;
 import net.nezerit6.industrialage.registry.ModBlockEntities;
+import net.nezerit6.industrialage.registry.ModSounds;
 import org.jetbrains.annotations.Nullable;
 
 public class ElectricFurnaceBlock extends MachineBlock {
@@ -37,7 +39,10 @@ public class ElectricFurnaceBlock extends MachineBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, ModBlockEntities.ELECTRIC_FURNACE.get(),
-                (tickLevel, pos, tickState, furnace) -> furnace.serverTick());
+        if (level.isClientSide) {
+            return createTickerHelper(type, ModBlockEntities.ELECTRIC_FURNACE.get(),
+                    (tickLevel, pos, tickState, furnace) -> MachineSound.tick(pos, tickState, ModSounds.ELECTRIC_FURNACE_LOOP.get(), ModSounds.MACHINE_INTERRUPT.get()));
+        }
+        return createTickerHelper(type, ModBlockEntities.ELECTRIC_FURNACE.get(), (tickLevel, pos, tickState, furnace) -> furnace.serverTick());
     }
 }

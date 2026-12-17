@@ -31,6 +31,7 @@ import net.nezerit6.industrialage.cable.CableType;
 import net.nezerit6.industrialage.generator.SolidFuelGeneratorBlock;
 import net.nezerit6.industrialage.machine.ElectricFurnaceBlock;
 import net.nezerit6.industrialage.machine.MachineBlock;
+import net.nezerit6.industrialage.machine.MaceratorBlock;
 import net.nezerit6.industrialage.rubber.RubberLogBlock;
 import net.nezerit6.industrialage.rubber.RubberWoodBlock;
 import net.nezerit6.industrialage.rubber.RubberWoodType;
@@ -107,6 +108,8 @@ public final class ModBlocks {
 
     public static final DeferredBlock<ElectricFurnaceBlock> ELECTRIC_FURNACE = REGISTER.registerBlock("electric_furnace",
             ElectricFurnaceBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 6.0f).sound(SoundType.METAL));
+    public static final DeferredBlock<MaceratorBlock> MACERATOR = REGISTER.registerBlock("macerator",
+            MaceratorBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 6.0f).sound(SoundType.METAL));
 
     public static final DeferredBlock<EnergyCellBlock> LV_ENERGY_CELL = REGISTER.registerBlock("lv_energy_cell",
             EnergyCellBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 6.0f).sound(SoundType.METAL));

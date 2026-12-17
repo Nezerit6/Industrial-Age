@@ -1,0 +1,10 @@
+{
+  "type": "industrial_age:crushing",
+  "ingredient": {
+    "item": "minecraft:quartz_block"
+  },
+  "result": {
+    "id": "minecraft:quartz",
+    "count": 4
+  }
+}

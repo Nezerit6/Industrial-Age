@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "FFF",
+    "SMS",
+    "PCP"
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:flint"
+    },
+    "S": {
+      "tag": "c:cobblestones"
+    },
+    "M": {
+      "item": "industrial_age:machine_casing"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "C": {
+      "item": "industrial_age:circuit"
+    }
+  },
+  "result": {
+    "id": "industrial_age:macerator",
+    "count": 1
+  }
+}

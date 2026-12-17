@@ -48,5 +48,19 @@
   "tooltip.industrial_age.energy": "%s / %s FE",
   "item.industrial_age.circuit": "Electronic Circuit",
   "item.industrial_age.tin_casing": "Tin Item Casing",
-  "item.industrial_age.battery": "Battery"
+  "item.industrial_age.battery": "Battery",
+  "item.industrial_age.bronze_ingot": "Bronze Ingot",
+  "block.industrial_age.macerator": "Macerator",
+  "item.industrial_age.iron_dust": "Iron Dust",
+  "item.industrial_age.copper_dust": "Copper Dust",
+  "item.industrial_age.gold_dust": "Gold Dust",
+  "item.industrial_age.tin_dust": "Tin Dust",
+  "item.industrial_age.bronze_dust": "Bronze Dust",
+  "subtitles.industrial_age.item.wrench.use": "Wrench ratchets",
+  "item.industrial_age.wrench": "Wrench",
+  "subtitles.industrial_age.block.macerator.loop": "Macerator grinds",
+  "subtitles.industrial_age.block.electric_furnace.loop": "Electric furnace hums",
+  "subtitles.industrial_age.block.generator.loop": "Generator burns",
+  "subtitles.industrial_age.block.machine.interrupt": "Machine stops",
+  "subtitles.industrial_age.block.machine.overload": "Machine overloads"
 }

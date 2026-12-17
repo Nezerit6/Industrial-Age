@@ -14,7 +14,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.nezerit6.industrialage.machine.MachineBlock;
+import net.nezerit6.industrialage.client.MachineSound;
 import net.nezerit6.industrialage.registry.ModBlockEntities;
+import net.nezerit6.industrialage.registry.ModSounds;
 import org.jetbrains.annotations.Nullable;
 
 public class SolidFuelGeneratorBlock extends MachineBlock {
@@ -42,8 +44,11 @@ public class SolidFuelGeneratorBlock extends MachineBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, ModBlockEntities.SOLID_FUEL_GENERATOR.get(),
-                (tickLevel, pos, tickState, generator) -> generator.serverTick());
+        if (level.isClientSide) {
+            return createTickerHelper(type, ModBlockEntities.SOLID_FUEL_GENERATOR.get(),
+                    (tickLevel, pos, tickState, generator) -> MachineSound.tick(pos, tickState, ModSounds.GENERATOR_LOOP.get(), null));
+        }
+        return createTickerHelper(type, ModBlockEntities.SOLID_FUEL_GENERATOR.get(), (tickLevel, pos, tickState, generator) -> generator.serverTick());
     }
 
     @Override

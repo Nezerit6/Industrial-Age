@@ -1,0 +1,10 @@
+{
+  "type": "industrial_age:crushing",
+  "ingredient": {
+    "tag": "c:ores/gold"
+  },
+  "result": {
+    "id": "industrial_age:gold_dust",
+    "count": 2
+  }
+}

@@ -6,6 +6,7 @@
     "industrial_age:solid_fuel_generator",
     "industrial_age:lv_energy_cell",
     "industrial_age:electric_furnace",
+    "industrial_age:macerator",
     "industrial_age:machine_casing"
   ]
 }

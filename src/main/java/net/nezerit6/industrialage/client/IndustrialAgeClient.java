@@ -2,6 +2,8 @@ package net.nezerit6.industrialage.client;
 
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -10,6 +12,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.nezerit6.industrialage.IndustrialAge;
 import net.nezerit6.industrialage.item.BatteryItem;
+import net.nezerit6.industrialage.machine.MaceratorMenu;
 import net.nezerit6.industrialage.registry.ModBlockEntities;
 import net.nezerit6.industrialage.registry.ModItems;
 import net.nezerit6.industrialage.registry.ModMenus;
@@ -35,6 +38,8 @@ public final class IndustrialAgeClient {
         event.register(ModMenus.SOLID_FUEL_GENERATOR.get(), SolidFuelGeneratorScreen::new);
         event.register(ModMenus.ENERGY_CELL.get(), EnergyCellScreen::new);
         event.register(ModMenus.ELECTRIC_FURNACE.get(), ElectricFurnaceScreen::new);
+        event.register(ModMenus.MACERATOR.get(), (MaceratorMenu menu, Inventory inventory, Component title) ->
+                new ProcessingScreen<>(menu, inventory, title, IndustrialAge.id("textures/gui/container/macerator.png")));
     }
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {

@@ -24,7 +24,6 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> DEEPSLATE_TIN_ORE = REGISTER.registerSimpleBlockItem(ModBlocks.DEEPSLATE_TIN_ORE);
     public static final DeferredItem<Item> RAW_TIN = REGISTER.registerSimpleItem("raw_tin");
     public static final DeferredItem<Item> TIN_INGOT = REGISTER.registerSimpleItem("tin_ingot");
-    public static final DeferredItem<Item> BRONZE_INGOT = REGISTER.registerSimpleItem("bronze_ingot");
     public static final DeferredItem<Item> TIN_NUGGET = REGISTER.registerSimpleItem("tin_nugget");
     public static final DeferredItem<BlockItem> TIN_BLOCK = REGISTER.registerSimpleBlockItem(ModBlocks.TIN_BLOCK);
     public static final DeferredItem<BlockItem> RUBBER_LOG = REGISTER.registerSimpleBlockItem(ModBlocks.RUBBER_LOG);
@@ -57,6 +56,12 @@ public final class ModItems {
     public static final DeferredItem<RubberItem> RUBBER = REGISTER.registerItem("rubber", RubberItem::new);
     public static final DeferredItem<BatteryItem> BATTERY = REGISTER.registerItem("battery",
             properties -> new BatteryItem(properties, 10_000, 100, VoltageTier.LOW));
+    public static final DeferredItem<Item> IRON_DUST = REGISTER.registerSimpleItem("iron_dust");
+    public static final DeferredItem<Item> COPPER_DUST = REGISTER.registerSimpleItem("copper_dust");
+    public static final DeferredItem<Item> GOLD_DUST = REGISTER.registerSimpleItem("gold_dust");
+    public static final DeferredItem<Item> TIN_DUST = REGISTER.registerSimpleItem("tin_dust");
+    public static final DeferredItem<Item> BRONZE_DUST = REGISTER.registerSimpleItem("bronze_dust");
+    public static final DeferredItem<Item> BRONZE_INGOT = REGISTER.registerSimpleItem("bronze_ingot");
     public static final DeferredItem<Item> CIRCUIT = REGISTER.registerSimpleItem("circuit");
     public static final DeferredItem<Item> IRON_PLATE = REGISTER.registerSimpleItem("iron_plate");
     public static final DeferredItem<Item> COPPER_PLATE = REGISTER.registerSimpleItem("copper_plate");
@@ -73,6 +78,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> SOLID_FUEL_GENERATOR = REGISTER.registerSimpleBlockItem(ModBlocks.SOLID_FUEL_GENERATOR);
 
     public static final DeferredItem<BlockItem> ELECTRIC_FURNACE = REGISTER.registerSimpleBlockItem(ModBlocks.ELECTRIC_FURNACE);
+    public static final DeferredItem<BlockItem> MACERATOR = REGISTER.registerSimpleBlockItem(ModBlocks.MACERATOR);
     public static final DeferredItem<BlockItem> LV_ENERGY_CELL = REGISTER.registerSimpleBlockItem(ModBlocks.LV_ENERGY_CELL);
 
     private ModItems() {
