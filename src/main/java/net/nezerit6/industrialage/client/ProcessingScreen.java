@@ -31,16 +31,13 @@ public class ProcessingScreen<M extends ProcessingMenu> extends AbstractContaine
         graphics.blit(texture, leftPos, topPos, 0, 0, imageWidth, imageHeight);
         long capacity = menu.capacity();
         if (capacity > 0) {
-            int height = (int) Math.min(BOLT_SIZE, BOLT_SIZE * menu.energy() / capacity);
-            if (height > 0) {
-                graphics.blit(texture, leftPos + BOLT_X, topPos + BOLT_Y + BOLT_SIZE - height, BOLT_U, BOLT_V + BOLT_SIZE - height, BOLT_SIZE, height);
-            }
+            float height = Math.min(BOLT_SIZE, (float) BOLT_SIZE * menu.energy() / capacity);
+            SmoothBlit.texture(graphics, texture, leftPos + BOLT_X, topPos + BOLT_Y + BOLT_SIZE - height, BOLT_SIZE, height,
+                    BOLT_U, BOLT_V + BOLT_SIZE - height);
         }
         if (menu.duration() > 0) {
-            int width = (int) Math.min(ARROW_WIDTH, ARROW_WIDTH * menu.progress() / menu.duration());
-            if (width > 0) {
-                graphics.blitSprite(ARROW, ARROW_WIDTH, ARROW_HEIGHT, 0, 0, leftPos + ARROW_X, topPos + ARROW_Y, width, ARROW_HEIGHT);
-            }
+            float width = Math.min(ARROW_WIDTH, (float) ARROW_WIDTH * menu.progress() / menu.duration());
+            SmoothBlit.sprite(graphics, ARROW, ARROW_WIDTH, ARROW_HEIGHT, leftPos + ARROW_X, topPos + ARROW_Y, 0, 0, width, ARROW_HEIGHT);
         }
     }
 

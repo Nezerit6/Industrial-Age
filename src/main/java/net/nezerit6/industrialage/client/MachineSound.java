@@ -34,6 +34,7 @@ public final class MachineSound extends AbstractTickableSoundInstance {
     @Nullable
     private final SoundEvent interrupt;
     private int idle;
+    private boolean interrupted;
     private boolean stopping;
     private boolean audible = true;
 
@@ -63,6 +64,13 @@ public final class MachineSound extends AbstractTickableSoundInstance {
         }
     }
 
+    public static void interrupt(BlockPos pos) {
+        MachineSound sound = PLAYING.get(pos);
+        if (sound != null) {
+            sound.interrupted = true;
+        }
+    }
+
     @Override
     public void tick() {
         ClientLevel level = Minecraft.getInstance().level;
@@ -71,6 +79,7 @@ public final class MachineSound extends AbstractTickableSoundInstance {
         rank(level);
         if (present && state.getValue(MachineBlock.LIT)) {
             idle = 0;
+            interrupted = false;
             stopping = false;
             volume = audible ? Math.min(1, volume + FADE) : Math.max(0, volume - FADE);
             return;
@@ -81,7 +90,7 @@ public final class MachineSound extends AbstractTickableSoundInstance {
         }
         if (!stopping) {
             stopping = true;
-            if (present && audible && interrupt != null) {
+            if (present && audible && interrupted && interrupt != null) {
                 Minecraft.getInstance().getSoundManager().play(new SimpleSoundInstance(interrupt, SoundSource.BLOCKS, 1, 1,
                         SoundInstance.createUnseededRandom(), pos));
             }

@@ -131,7 +131,7 @@ public final class EnergyNetManager {
             if (!level.getBlockState(pos).isAir()) {
                 level.removeBlock(pos, false);
                 level.playSound(null, pos, ModSounds.MACHINE_OVERLOAD.get(), SoundSource.BLOCKS, 1, 1);
-                level.explode(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, EXPLOSION_POWER, Level.ExplosionInteraction.BLOCK);
+                ElectricalExplosion.explode(level, pos.getCenter(), EXPLOSION_POWER);
             }
         }
         burning.clear();

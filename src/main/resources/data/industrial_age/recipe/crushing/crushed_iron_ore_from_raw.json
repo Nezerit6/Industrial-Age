@@ -1,11 +1,11 @@
 {
   "type": "industrial_age:crushing",
   "ingredient": {
-    "tag": "c:raw_materials/copper",
+    "tag": "c:raw_materials/iron",
     "count": 3
   },
   "result": {
-    "id": "industrial_age:copper_dust",
+    "id": "industrial_age:crushed_iron_ore",
     "count": 4
   }
 }

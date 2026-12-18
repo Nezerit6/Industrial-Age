@@ -1,7 +1,11 @@
 package net.nezerit6.industrialage.item;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+
+import java.util.List;
 
 public class CraftingToolItem extends Item {
     public CraftingToolItem(Properties properties, int uses) {
@@ -22,5 +26,10 @@ public class CraftingToolItem extends Item {
         ItemStack worn = stack.copy();
         worn.setDamageValue(damage);
         return worn;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        DurabilityTooltip.add(stack, tooltip, flag);
     }
 }

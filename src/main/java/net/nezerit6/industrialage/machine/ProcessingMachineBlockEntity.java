@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
+import net.nezerit6.industrialage.client.MachineSound;
 import net.nezerit6.industrialage.energy.EnergyBuffer;
 import net.nezerit6.industrialage.energy.ItemCharging;
 import net.nezerit6.industrialage.energy.VoltageTier;
@@ -21,6 +22,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.function.IntSupplier;
 
 public abstract class ProcessingMachineBlockEntity extends BlockEntity implements MenuProvider {
+    private static final int EVENT_INTERRUPT = 1;
     public static final int SLOT_INPUT = 0;
     public static final int SLOT_BATTERY = 1;
     public static final int SLOT_OUTPUT = 2;
@@ -120,6 +122,7 @@ public abstract class ProcessingMachineBlockEntity extends BlockEntity implement
                 || ItemStack.isSameItemSameComponents(output, result) && output.getCount() + result.getCount() <= output.getMaxStackSize());
         int perTick = consumption.getAsInt();
         boolean working = fits && energy.getStored() >= perTick;
+        boolean interrupted = !working && progress > 0 && getBlockState().getValue(MachineBlock.LIT);
         if (working) {
             energy.setStored(energy.getStored() - perTick);
             progress++;
@@ -139,6 +142,20 @@ public abstract class ProcessingMachineBlockEntity extends BlockEntity implement
         if (state.getValue(MachineBlock.LIT) != working) {
             level.setBlockAndUpdate(worldPosition, state.setValue(MachineBlock.LIT, working));
         }
+        if (interrupted) {
+            level.blockEvent(worldPosition, state.getBlock(), EVENT_INTERRUPT, 0);
+        }
+    }
+
+    @Override
+    public boolean triggerEvent(int id, int param) {
+        if (id != EVENT_INTERRUPT) {
+            return super.triggerEvent(id, param);
+        }
+        if (level != null && level.isClientSide) {
+            MachineSound.interrupt(worldPosition);
+        }
+        return true;
     }
 
     public long[] getSyncData() {

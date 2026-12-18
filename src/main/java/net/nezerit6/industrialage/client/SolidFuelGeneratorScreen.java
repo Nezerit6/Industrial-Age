@@ -30,15 +30,13 @@ public class SolidFuelGeneratorScreen extends AbstractContainerScreen<SolidFuelG
         graphics.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
         long capacity = menu.capacity();
         if (capacity > 0) {
-            int width = (int) Math.min(ENERGY_WIDTH, ENERGY_WIDTH * menu.energy() / capacity);
-            if (width > 0) {
-                graphics.blit(TEXTURE, leftPos + ENERGY_X, topPos + ENERGY_Y, ENERGY_U, ENERGY_V, width, ENERGY_HEIGHT);
-            }
+            float width = Math.min(ENERGY_WIDTH, (float) ENERGY_WIDTH * menu.energy() / capacity);
+            SmoothBlit.texture(graphics, TEXTURE, leftPos + ENERGY_X, topPos + ENERGY_Y, width, ENERGY_HEIGHT, ENERGY_U, ENERGY_V);
         }
         if (menu.burnTime() > 0 && menu.burnDuration() > 0) {
-            int height = (int) Math.max(1, FLAME_SIZE * menu.burnTime() / menu.burnDuration());
+            float height = Math.min(FLAME_SIZE, (float) FLAME_SIZE * menu.burnTime() / menu.burnDuration());
             int bottom = topPos + FLAME_Y + FLAME_SIZE;
-            graphics.blitSprite(FLAME, FLAME_SIZE, FLAME_SIZE, 0, FLAME_SIZE - height, leftPos + FLAME_X, bottom - height, FLAME_SIZE, height);
+            SmoothBlit.sprite(graphics, FLAME, FLAME_SIZE, FLAME_SIZE, leftPos + FLAME_X, bottom - height, 0, FLAME_SIZE - height, FLAME_SIZE, height);
         }
     }
 

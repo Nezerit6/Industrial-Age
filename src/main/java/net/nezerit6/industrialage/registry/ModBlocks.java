@@ -59,6 +59,9 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> TIN_BLOCK = REGISTER.registerSimpleBlock("tin_block",
             BlockBehaviour.Properties.of().mapColor(MapColor.CLAY).requiresCorrectToolForDrops()
                     .strength(5.0f, 6.0f).sound(SoundType.METAL));
+    public static final DeferredBlock<Block> RAW_TIN_BLOCK = REGISTER.registerSimpleBlock("raw_tin_block",
+            BlockBehaviour.Properties.of().mapColor(MapColor.CLAY).requiresCorrectToolForDrops()
+                    .strength(5.0f, 6.0f));
 
     public static final DeferredBlock<RubberLogBlock> RUBBER_LOG = REGISTER.registerBlock("rubber_log", RubberLogBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG).mapColor(MapColor.TERRACOTTA_BROWN));

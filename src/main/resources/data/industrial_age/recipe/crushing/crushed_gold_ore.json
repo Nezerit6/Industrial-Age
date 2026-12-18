@@ -1,10 +1,10 @@
 {
   "type": "industrial_age:crushing",
   "ingredient": {
-    "tag": "c:ores/tin"
+    "tag": "c:ores/gold"
   },
   "result": {
-    "id": "industrial_age:tin_dust",
+    "id": "industrial_age:crushed_gold_ore",
     "count": 2
   }
 }

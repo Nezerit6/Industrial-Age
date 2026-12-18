@@ -1,11 +1,11 @@
 {
   "type": "industrial_age:crushing",
   "ingredient": {
-    "tag": "c:raw_materials/iron",
+    "tag": "c:raw_materials/gold",
     "count": 3
   },
   "result": {
-    "id": "industrial_age:iron_dust",
+    "id": "industrial_age:crushed_gold_ore",
     "count": 4
   }
 }

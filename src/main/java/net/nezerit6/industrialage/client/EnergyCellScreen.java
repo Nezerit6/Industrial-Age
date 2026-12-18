@@ -28,10 +28,8 @@ public class EnergyCellScreen extends AbstractContainerScreen<EnergyCellMenu> {
         graphics.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
         long capacity = menu.capacity();
         if (capacity > 0) {
-            int width = (int) Math.min(ENERGY_WIDTH, ENERGY_WIDTH * menu.energy() / capacity);
-            if (width > 0) {
-                graphics.blit(TEXTURE, leftPos + ENERGY_X, topPos + ENERGY_Y, ENERGY_U, ENERGY_V, width, ENERGY_HEIGHT);
-            }
+            float width = Math.min(ENERGY_WIDTH, (float) ENERGY_WIDTH * menu.energy() / capacity);
+            SmoothBlit.texture(graphics, TEXTURE, leftPos + ENERGY_X, topPos + ENERGY_Y, width, ENERGY_HEIGHT, ENERGY_U, ENERGY_V);
         }
     }
 
