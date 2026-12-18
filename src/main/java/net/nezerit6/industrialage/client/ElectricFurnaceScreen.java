@@ -25,11 +25,17 @@ public class ElectricFurnaceScreen extends ProcessingScreen<ElectricFurnaceMenu>
         super.init();
         addRenderableWidget(Button.builder(Component.empty(), button -> {
                     minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 0);
-                    setFocused(null);
                 })
                 .bounds(leftPos + XP_X, topPos + XP_Y, XP_SIZE, XP_SIZE)
                 .tooltip(Tooltip.create(Component.translatable("gui.industrial_age.collect_experience")))
                 .build());
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        boolean handled = super.mouseClicked(mouseX, mouseY, button);
+        setFocused(null);
+        return handled;
     }
 
     @Override

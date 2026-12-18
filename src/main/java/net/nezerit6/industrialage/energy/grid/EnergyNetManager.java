@@ -2,15 +2,23 @@ package net.nezerit6.industrialage.energy.grid;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Containers;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.nezerit6.industrialage.cable.CableBlockEntity;
 import net.nezerit6.industrialage.energy.EnergyCapabilities;
 import net.nezerit6.industrialage.energy.IEnergyHandler;
@@ -118,6 +126,31 @@ public final class EnergyNetManager {
         return burnt;
     }
 
+    private void blowUp(BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        List<ItemStack> contents = new ArrayList<>();
+        if (level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null) instanceof IItemHandlerModifiable items) {
+            for (int slot = 0; slot < items.getSlots(); slot++) {
+                contents.add(items.getStackInSlot(slot));
+                items.setStackInSlot(slot, ItemStack.EMPTY);
+            }
+        }
+        level.removeBlock(pos, false);
+        double x = pos.getX() + 0.5, y = pos.getY() + 0.5, z = pos.getZ() + 0.5;
+        Explosion explosion = new Explosion(level, null, null, null, x, y, z, EXPLOSION_POWER, false,
+                Explosion.BlockInteraction.DESTROY_WITH_DECAY, ParticleTypes.POOF, ParticleTypes.POOF, ModSounds.MACHINE_OVERLOAD);
+        if (!EventHooks.onExplosionStart(level, explosion)) {
+            explosion.explode();
+            explosion.finalizeExplosion(false);
+        }
+        level.playSound(null, pos, ModSounds.MACHINE_OVERLOAD.get(), SoundSource.BLOCKS, 1.0f, 1.0f);
+        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state), x, y, z, 30, 0.3, 0.3, 0.3, 0.15);
+        level.sendParticles(ParticleTypes.POOF, x, y, z, 10, 0.3, 0.3, 0.3, 0.03);
+        for (ItemStack stack : contents) {
+            Containers.dropItemStack(level, x, y, z, stack);
+        }
+    }
+
     private void overload() {
         for (BlockPos pos : burning) {
             if (level.getBlockEntity(pos) instanceof CableBlockEntity) {
@@ -129,9 +162,7 @@ public final class EnergyNetManager {
         exploding.removeAll(burning);
         for (BlockPos pos : exploding) {
             if (!level.getBlockState(pos).isAir()) {
-                level.removeBlock(pos, false);
-                level.playSound(null, pos, ModSounds.MACHINE_OVERLOAD.get(), SoundSource.BLOCKS, 1, 1);
-                ElectricalExplosion.explode(level, pos.getCenter(), EXPLOSION_POWER);
+                blowUp(pos);
             }
         }
         burning.clear();
