@@ -2,7 +2,7 @@ package net.nezerit6.industrialage.rubber;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -10,15 +10,12 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.nezerit6.industrialage.item.DurabilityTooltip;
+import net.nezerit6.industrialage.Advancements;
 import net.nezerit6.industrialage.registry.ModItems;
-
-import java.util.List;
 
 public class TreetapItem extends Item {
     public TreetapItem(Properties properties) {
@@ -54,16 +51,14 @@ public class TreetapItem extends Item {
         }
         if (count > 0) {
             Block.popResourceFromFace(level, pos, face, new ItemStack(ModItems.STICKY_RESIN.get(), count));
+            if (context.getPlayer() instanceof ServerPlayer player) {
+                Advancements.award(player, Advancements.STICKY_FINGERS);
+            }
         }
         level.playSound(null, pos, SoundEvents.HONEY_DRINK, SoundSource.BLOCKS, 0.6f, 1.2f);
         if (context.getPlayer() != null) {
             context.getItemInHand().hurtAndBreak(1, context.getPlayer(), LivingEntity.getSlotForHand(context.getHand()));
         }
         return InteractionResult.CONSUME;
-    }
-
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        DurabilityTooltip.add(stack, tooltip, flag);
     }
 }

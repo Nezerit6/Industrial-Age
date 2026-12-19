@@ -1,0 +1,19 @@
+{
+  "parent": "industrial_age:let_there_be_power",
+  "display": {
+    "icon": {
+      "id": "industrial_age:copper_cable"
+    },
+    "title": {
+      "translate": "advancements.industrial_age.wired_in.title"
+    },
+    "description": {
+      "translate": "advancements.industrial_age.wired_in.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

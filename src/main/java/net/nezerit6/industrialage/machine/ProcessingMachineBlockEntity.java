@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
+import net.nezerit6.industrialage.Advancements;
 import net.nezerit6.industrialage.client.MachineSound;
 import net.nezerit6.industrialage.energy.EnergyBuffer;
 import net.nezerit6.industrialage.energy.ItemCharging;
@@ -21,7 +22,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.function.IntSupplier;
 
-public abstract class ProcessingMachineBlockEntity extends BlockEntity implements MenuProvider {
+public abstract class ProcessingMachineBlockEntity extends BlockEntity implements MenuProvider, Advancements.Holder {
     private static final int EVENT_INTERRUPT = 1;
     public static final int SLOT_INPUT = 0;
     public static final int SLOT_BATTERY = 1;
@@ -77,6 +78,7 @@ public abstract class ProcessingMachineBlockEntity extends BlockEntity implement
     private final IntSupplier consumption;
     private final IntSupplier time;
     private int progress;
+    private final Advancements.Owner owner = new Advancements.Owner();
 
     protected ProcessingMachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state,
                                            IntSupplier capacity, IntSupplier consumption, IntSupplier time) {
@@ -147,6 +149,9 @@ public abstract class ProcessingMachineBlockEntity extends BlockEntity implement
         if (state.getValue(MachineBlock.LIT) != working) {
             level.setBlockAndUpdate(worldPosition, state.setValue(MachineBlock.LIT, working));
         }
+        if (interrupted && fits) {
+            owner.award(level, Advancements.RUNNING_ON_EMPTY);
+        }
         if (interrupted) {
             level.blockEvent(worldPosition, state.getBlock(), EVENT_INTERRUPT, 0);
         }
@@ -165,6 +170,11 @@ public abstract class ProcessingMachineBlockEntity extends BlockEntity implement
 
     public long[] getSyncData() {
         return new long[]{energy.getStored(), energy.getCapacity(), progress, time.getAsInt()};
+    }
+
+    @Override
+    public Advancements.Owner owner() {
+        return owner;
     }
 
     @Override
@@ -187,6 +197,7 @@ public abstract class ProcessingMachineBlockEntity extends BlockEntity implement
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        owner.save(tag);
         tag.put("Items", items.serializeNBT(registries));
         tag.putLong("Energy", energy.getStored());
         tag.putInt("Progress", progress);
@@ -195,6 +206,7 @@ public abstract class ProcessingMachineBlockEntity extends BlockEntity implement
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        owner.load(tag);
         items.deserializeNBT(registries, tag.getCompound("Items"));
         energy.setStored(tag.getLong("Energy"));
         progress = tag.getInt("Progress");

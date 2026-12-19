@@ -1,0 +1,20 @@
+{
+  "parent": "industrial_age:root",
+  "display": {
+    "icon": {
+      "id": "industrial_age:sticky_resin"
+    },
+    "title": {
+      "translate": "advancements.industrial_age.sticky_fingers.title"
+    },
+    "description": {
+      "translate": "advancements.industrial_age.sticky_fingers.description"
+    },
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,11 +1,13 @@
 package net.nezerit6.industrialage.item;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.nezerit6.industrialage.energy.EnergyFormat;
 import net.nezerit6.industrialage.energy.VoltageTier;
 import net.nezerit6.industrialage.registry.ModDataComponents;
 
@@ -84,6 +86,9 @@ public class BatteryItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.industrial_age.energy", getStored(stack), capacity).withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("tooltip.industrial_age.energy", EnergyFormat.si(getStored(stack)), EnergyFormat.si(capacity)).withStyle(ChatFormatting.GRAY));
+        if (Screen.hasShiftDown()) {
+            tooltip.add(Component.translatable("tooltip.industrial_age.tier", tier.level()).withStyle(ChatFormatting.GRAY));
+        }
     }
 }

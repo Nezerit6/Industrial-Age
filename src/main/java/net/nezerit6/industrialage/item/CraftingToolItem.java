@@ -1,5 +1,6 @@
 package net.nezerit6.industrialage.item;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -30,6 +31,7 @@ public class CraftingToolItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        DurabilityTooltip.add(stack, tooltip, flag);
+        tooltip.add(Component.translatable("tooltip.industrial_age.uses_left", stack.getMaxDamage() - stack.getDamageValue())
+                .withStyle(ChatFormatting.GRAY));
     }
 }

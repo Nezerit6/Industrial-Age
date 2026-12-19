@@ -8,6 +8,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.Tags;
+import net.nezerit6.industrialage.Advancements;
 import net.nezerit6.industrialage.Config;
 import net.nezerit6.industrialage.recipe.CrushingRecipe;
 import net.nezerit6.industrialage.registry.ModBlockEntities;
@@ -37,6 +39,13 @@ public class MaceratorBlockEntity extends ProcessingMachineBlockEntity {
     @Override
     protected int inputCount(ItemStack input) {
         return recipe(input).map(recipe -> recipe.ingredient().count()).orElse(1);
+    }
+
+    @Override
+    protected void onProcessed(ItemStack input) {
+        if (input.is(Tags.Items.ORES) && result(input).getCount() > 1) {
+            owner().award(level, Advancements.DOUBLE_TROUBLE);
+        }
     }
 
     @Override

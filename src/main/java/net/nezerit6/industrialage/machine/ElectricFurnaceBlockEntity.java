@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.state.BlockState;
+import net.nezerit6.industrialage.Advancements;
 import net.nezerit6.industrialage.Config;
 import net.nezerit6.industrialage.registry.ModBlockEntities;
 
@@ -35,6 +36,7 @@ public class ElectricFurnaceBlockEntity extends ProcessingMachineBlockEntity {
 
     @Override
     protected void onProcessed(ItemStack input) {
+        owner().award(level, Advancements.SMELT_THE_DIFFERENCE);
         experience += level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, new SingleRecipeInput(input), level)
                 .map(recipe -> recipe.value().getExperience())
                 .orElse(0f);

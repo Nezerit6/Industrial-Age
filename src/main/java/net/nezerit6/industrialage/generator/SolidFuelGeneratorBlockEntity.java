@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.wrapper.RangedWrapper;
+import net.nezerit6.industrialage.Advancements;
 import net.nezerit6.industrialage.Config;
 import net.nezerit6.industrialage.energy.EnergyBuffer;
 import net.nezerit6.industrialage.energy.ItemCharging;
@@ -25,7 +26,7 @@ import net.nezerit6.industrialage.machine.MachineBlock;
 import net.nezerit6.industrialage.registry.ModBlockEntities;
 import org.jetbrains.annotations.Nullable;
 
-public class SolidFuelGeneratorBlockEntity extends BlockEntity implements MenuProvider {
+public class SolidFuelGeneratorBlockEntity extends BlockEntity implements MenuProvider, Advancements.Holder {
     public static final int SLOT_FUEL = 0;
     public static final int SLOT_CHARGE = 1;
 
@@ -51,6 +52,7 @@ public class SolidFuelGeneratorBlockEntity extends BlockEntity implements MenuPr
 
     private int burnTime;
     private int burnDuration;
+    private final Advancements.Owner owner = new Advancements.Owner();
 
     public SolidFuelGeneratorBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.SOLID_FUEL_GENERATOR.get(), pos, state);
@@ -81,6 +83,9 @@ public class SolidFuelGeneratorBlockEntity extends BlockEntity implements MenuPr
         if (burnTime > 0) {
             burnTime--;
             energy.generate(output);
+            if (burnTime % 20 == 0) {
+                owner.award(level, Advancements.LET_THERE_BE_POWER);
+            }
             setChanged();
         }
         if (ItemCharging.charge(items.getStackInSlot(SLOT_CHARGE), energy, VoltageTier.LOW) > 0) {
@@ -114,6 +119,11 @@ public class SolidFuelGeneratorBlockEntity extends BlockEntity implements MenuPr
     }
 
     @Override
+    public Advancements.Owner owner() {
+        return owner;
+    }
+
+    @Override
     public Component getDisplayName() {
         return getBlockState().getBlock().getName();
     }
@@ -138,6 +148,7 @@ public class SolidFuelGeneratorBlockEntity extends BlockEntity implements MenuPr
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        owner.save(tag);
         tag.put("Items", items.serializeNBT(registries));
         tag.putLong("Energy", energy.getStored());
         tag.putInt("BurnTime", burnTime);
@@ -147,6 +158,7 @@ public class SolidFuelGeneratorBlockEntity extends BlockEntity implements MenuPr
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        owner.load(tag);
         items.deserializeNBT(registries, tag.getCompound("Items"));
         energy.setStored(tag.getLong("Energy"));
         burnTime = tag.getInt("BurnTime");

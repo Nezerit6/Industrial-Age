@@ -1,0 +1,26 @@
+{
+  "parent": "industrial_age:root",
+  "display": {
+    "icon": {
+      "id": "industrial_age:raw_tin"
+    },
+    "title": {
+      "translate": "advancements.industrial_age.tin_can_do_it.title"
+    },
+    "description": {
+      "translate": "advancements.industrial_age.tin_can_do_it.description"
+    }
+  },
+  "criteria": {
+    "tin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrial_age:raw_tin"
+          }
+        ]
+      }
+    }
+  }
+}

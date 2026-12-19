@@ -1,0 +1,20 @@
+{
+  "parent": "industrial_age:wired_in",
+  "display": {
+    "icon": {
+      "id": "industrial_age:insulated_copper_cable"
+    },
+    "title": {
+      "translate": "advancements.industrial_age.long_distance_call.title"
+    },
+    "description": {
+      "translate": "advancements.industrial_age.long_distance_call.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -6,6 +6,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.nezerit6.industrialage.IndustrialAge;
+import net.nezerit6.industrialage.energy.EnergyFormat;
 import net.nezerit6.industrialage.storage.EnergyCellMenu;
 
 public class EnergyCellScreen extends AbstractContainerScreen<EnergyCellMenu> {
@@ -37,7 +38,7 @@ public class EnergyCellScreen extends AbstractContainerScreen<EnergyCellMenu> {
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         super.renderLabels(graphics, mouseX, mouseY);
         graphics.drawString(font, Component.translatable("gui.industrial_age.stored"), TEXT_X, 24, TEXT_COLOR, false);
-        graphics.drawString(font, Component.translatable("tooltip.industrial_age.energy", compact(menu.energy()), compact(menu.capacity())),
+        graphics.drawString(font, Component.translatable("tooltip.industrial_age.energy", EnergyFormat.si(menu.energy()), EnergyFormat.si(menu.capacity())),
                 TEXT_X, 54, TEXT_COLOR, false);
     }
 
@@ -46,24 +47,9 @@ public class EnergyCellScreen extends AbstractContainerScreen<EnergyCellMenu> {
         super.render(graphics, mouseX, mouseY, partialTick);
         if (isHovering(ENERGY_X, ENERGY_Y, ENERGY_WIDTH, ENERGY_HEIGHT, mouseX, mouseY)) {
             graphics.renderTooltip(font, Component.translatable("tooltip.industrial_age.energy",
-                    String.format("%,d", menu.energy()), String.format("%,d", menu.capacity())), mouseX, mouseY);
+                    EnergyFormat.si(menu.energy()), EnergyFormat.si(menu.capacity())), mouseX, mouseY);
         } else {
             renderTooltip(graphics, mouseX, mouseY);
         }
-    }
-
-    private static String compact(long value) {
-        if (value >= 1_000_000) {
-            return trim(value / 1_000_000.0) + "M";
-        }
-        if (value >= 10_000) {
-            return trim(value / 1_000.0) + "k";
-        }
-        return Long.toString(value);
-    }
-
-    private static String trim(double value) {
-        String text = String.format(java.util.Locale.ROOT, "%.1f", value);
-        return text.endsWith(".0") ? text.substring(0, text.length() - 2) : text;
     }
 }

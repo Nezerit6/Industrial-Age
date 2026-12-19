@@ -1,0 +1,19 @@
+{
+  "parent": "industrial_age:double_trouble",
+  "display": {
+    "icon": {
+      "id": "industrial_age:electric_furnace"
+    },
+    "title": {
+      "translate": "advancements.industrial_age.smelt_the_difference.title"
+    },
+    "description": {
+      "translate": "advancements.industrial_age.smelt_the_difference.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

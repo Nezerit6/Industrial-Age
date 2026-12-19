@@ -6,6 +6,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.nezerit6.industrialage.IndustrialAge;
+import net.nezerit6.industrialage.energy.EnergyFormat;
 import net.nezerit6.industrialage.generator.SolidFuelGeneratorMenu;
 
 public class SolidFuelGeneratorScreen extends AbstractContainerScreen<SolidFuelGeneratorMenu> {
@@ -45,7 +46,7 @@ public class SolidFuelGeneratorScreen extends AbstractContainerScreen<SolidFuelG
         super.render(graphics, mouseX, mouseY, partialTick);
         if (isHovering(ENERGY_X, ENERGY_Y, ENERGY_WIDTH, ENERGY_HEIGHT, mouseX, mouseY)) {
             graphics.renderTooltip(font, Component.translatable("tooltip.industrial_age.energy",
-                    String.format("%,d", menu.energy()), String.format("%,d", menu.capacity())), mouseX, mouseY);
+                    EnergyFormat.si(menu.energy()), EnergyFormat.si(menu.capacity())), mouseX, mouseY);
         } else {
             renderTooltip(graphics, mouseX, mouseY);
         }

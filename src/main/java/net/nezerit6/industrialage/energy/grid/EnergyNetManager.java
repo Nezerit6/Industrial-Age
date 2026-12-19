@@ -4,24 +4,28 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.event.EventHooks;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import net.nezerit6.industrialage.Advancements;
 import net.nezerit6.industrialage.cable.CableBlockEntity;
 import net.nezerit6.industrialage.energy.EnergyCapabilities;
 import net.nezerit6.industrialage.energy.IEnergyHandler;
+import net.nezerit6.industrialage.machine.MachineBlock;
+import net.nezerit6.industrialage.machine.ProcessingMachineBlockEntity;
 import net.nezerit6.industrialage.registry.ModSounds;
 import org.jetbrains.annotations.Nullable;
 
@@ -40,6 +44,9 @@ import java.util.WeakHashMap;
 
 public final class EnergyNetManager {
     private static final float EXPLOSION_POWER = 2.5f;
+    private static final int MILESTONE_INTERVAL = 20;
+    private static final int LONG_DISTANCE = 64;
+    private static final int ASSEMBLY_LINE = 5;
     private static final Map<ServerLevel, EnergyNetManager> MANAGERS = new WeakHashMap<>();
 
     private final ServerLevel level;
@@ -89,6 +96,10 @@ public final class EnergyNetManager {
 
     private void distribute(EnergyNetwork network) {
         boolean shuffle = (level.getGameTime() & 3) != 0;
+        boolean milestones = level.getGameTime() % MILESTONE_INTERVAL == 0;
+        if (milestones) {
+            assemblyLine(network);
+        }
         for (Map.Entry<BlockPos, List<EnergyNetwork.Route>> entry : network.routes.entrySet()) {
             IEnergyHandler source = network.machines.get(entry.getKey());
             List<EnergyNetwork.Route> routes = entry.getValue();
@@ -105,12 +116,42 @@ public final class EnergyNetManager {
                 long packet = left - route.loss();
                 long accepted = route.handler().receive(packet, false);
                 if (accepted > 0) {
+                    if (milestones) {
+                        milestones(route);
+                    }
                     source.extract(accepted + route.loss(), false);
                     left -= accepted + route.loss();
                     if (packet > route.handler().getInputTier().maxVoltage()) {
                         exploding.add(route.sink());
                     }
                 }
+            }
+        }
+    }
+
+    private void milestones(EnergyNetwork.Route route) {
+        if (route.path().isEmpty() || !(level.getBlockEntity(route.sink()) instanceof ProcessingMachineBlockEntity machine)) {
+            return;
+        }
+        machine.owner().award(level, Advancements.WIRED_IN);
+        if (route.path().size() >= LONG_DISTANCE) {
+            machine.owner().award(level, Advancements.LONG_DISTANCE_CALL);
+        }
+    }
+
+    private void assemblyLine(EnergyNetwork network) {
+        Set<Block> working = new HashSet<>();
+        List<ProcessingMachineBlockEntity> machines = new ArrayList<>();
+        for (BlockPos pos : network.machines.keySet()) {
+            BlockState state = level.getBlockState(pos);
+            if (level.getBlockEntity(pos) instanceof ProcessingMachineBlockEntity machine && state.getValue(MachineBlock.LIT)) {
+                working.add(state.getBlock());
+                machines.add(machine);
+            }
+        }
+        if (working.size() >= ASSEMBLY_LINE) {
+            for (ProcessingMachineBlockEntity machine : machines) {
+                machine.owner().award(level, Advancements.ASSEMBLY_LINE);
             }
         }
     }

@@ -5,6 +5,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.nezerit6.industrialage.energy.EnergyFormat;
 import net.nezerit6.industrialage.machine.ProcessingMenu;
 
 public class ProcessingScreen<M extends ProcessingMenu> extends AbstractContainerScreen<M> {
@@ -46,7 +47,7 @@ public class ProcessingScreen<M extends ProcessingMenu> extends AbstractContaine
         super.render(graphics, mouseX, mouseY, partialTick);
         if (isHovering(BOLT_X, BOLT_Y, BOLT_SIZE, BOLT_SIZE, mouseX, mouseY)) {
             graphics.renderTooltip(font, Component.translatable("tooltip.industrial_age.energy",
-                    String.format("%,d", menu.energy()), String.format("%,d", menu.capacity())), mouseX, mouseY);
+                    EnergyFormat.si(menu.energy()), EnergyFormat.si(menu.capacity())), mouseX, mouseY);
         } else {
             renderTooltip(graphics, mouseX, mouseY);
         }

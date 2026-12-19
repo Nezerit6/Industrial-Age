@@ -1,12 +1,19 @@
 package net.nezerit6.industrialage.storage;
 
 import com.mojang.serialization.MapCodec;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -23,9 +30,14 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.nezerit6.industrialage.Config;
+import net.nezerit6.industrialage.energy.EnergyFormat;
+import net.nezerit6.industrialage.energy.VoltageTier;
 import net.nezerit6.industrialage.energy.grid.EnergyNetManager;
 import net.nezerit6.industrialage.registry.ModBlockEntities;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 public class EnergyCellBlock extends BaseEntityBlock {
     public static final MapCodec<EnergyCellBlock> CODEC = simpleCodec(EnergyCellBlock::new);
@@ -103,5 +115,13 @@ public class EnergyCellBlock extends BaseEntityBlock {
             }
         }
         super.onRemove(state, level, pos, newState, moved);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.translatable("tooltip.industrial_age.tier", VoltageTier.LOW.level()).withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("tooltip.industrial_age.energy_cell", EnergyFormat.si(VoltageTier.LOW.maxVoltage()), EnergyFormat.si(Config.ENERGY_CELL_CAPACITY.get())).withStyle(ChatFormatting.GRAY));
+        long stored = stack.getOrDefault(DataComponents.BLOCK_ENTITY_DATA, CustomData.EMPTY).copyTag().getLong("Energy");
+        tooltip.add(Component.translatable("tooltip.industrial_age.energy_cell_store", EnergyFormat.si(stored)).withStyle(ChatFormatting.GRAY));
     }
 }

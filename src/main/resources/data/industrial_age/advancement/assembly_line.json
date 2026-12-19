@@ -1,0 +1,20 @@
+{
+  "parent": "industrial_age:smelt_the_difference",
+  "display": {
+    "icon": {
+      "id": "industrial_age:metal_former"
+    },
+    "title": {
+      "translate": "advancements.industrial_age.assembly_line.title"
+    },
+    "description": {
+      "translate": "advancements.industrial_age.assembly_line.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

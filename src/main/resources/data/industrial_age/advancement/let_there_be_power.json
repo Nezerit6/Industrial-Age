@@ -1,0 +1,19 @@
+{
+  "parent": "industrial_age:tin_can_do_it",
+  "display": {
+    "icon": {
+      "id": "industrial_age:solid_fuel_generator"
+    },
+    "title": {
+      "translate": "advancements.industrial_age.let_there_be_power.title"
+    },
+    "description": {
+      "translate": "advancements.industrial_age.let_there_be_power.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

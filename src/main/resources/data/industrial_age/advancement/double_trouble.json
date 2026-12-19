@@ -1,0 +1,19 @@
+{
+  "parent": "industrial_age:wired_in",
+  "display": {
+    "icon": {
+      "id": "industrial_age:macerator"
+    },
+    "title": {
+      "translate": "advancements.industrial_age.double_trouble.title"
+    },
+    "description": {
+      "translate": "advancements.industrial_age.double_trouble.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
