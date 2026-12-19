@@ -11,6 +11,7 @@
     "industrial_age:machine_casing",
     "industrial_age:bronze_block",
     "industrial_age:extractor",
-    "industrial_age:compressor"
+    "industrial_age:compressor",
+    "industrial_age:metal_former"
   ]
 }

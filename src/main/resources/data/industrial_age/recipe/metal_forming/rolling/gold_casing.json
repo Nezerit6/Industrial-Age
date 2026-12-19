@@ -1,0 +1,11 @@
+{
+  "type": "industrial_age:metal_forming",
+  "mode": "rolling",
+  "ingredient": {
+    "tag": "c:plates/gold"
+  },
+  "result": {
+    "id": "industrial_age:gold_casing",
+    "count": 2
+  }
+}

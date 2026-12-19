@@ -1,0 +1,11 @@
+{
+  "type": "industrial_age:metal_forming",
+  "mode": "extruding",
+  "ingredient": {
+    "tag": "c:ingots/copper"
+  },
+  "result": {
+    "id": "industrial_age:copper_cable",
+    "count": 3
+  }
+}

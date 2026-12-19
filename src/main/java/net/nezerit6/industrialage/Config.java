@@ -18,6 +18,9 @@ public final class Config {
     public static final ModConfigSpec.IntValue EXTRACTOR_CAPACITY;
     public static final ModConfigSpec.IntValue EXTRACTOR_CONSUMPTION;
     public static final ModConfigSpec.IntValue EXTRACTOR_TIME;
+    public static final ModConfigSpec.IntValue METAL_FORMER_CAPACITY;
+    public static final ModConfigSpec.IntValue METAL_FORMER_CONSUMPTION;
+    public static final ModConfigSpec.IntValue METAL_FORMER_TIME;
     public static final ModConfigSpec.IntValue COMPRESSOR_CAPACITY;
     public static final ModConfigSpec.IntValue COMPRESSOR_CONSUMPTION;
     public static final ModConfigSpec.IntValue COMPRESSOR_TIME;
@@ -58,6 +61,14 @@ public final class Config {
                 .defineInRange("consumption", 2, 0, 1_000_000);
         EXTRACTOR_TIME = BUILDER.comment("Ticks per operation.")
                 .defineInRange("time", 400, 1, 100_000);
+        BUILDER.pop();
+        BUILDER.push("metal_former");
+        METAL_FORMER_CAPACITY = BUILDER.comment("Internal buffer, FE.")
+                .defineInRange("capacity", 2000, 1, Integer.MAX_VALUE);
+        METAL_FORMER_CONSUMPTION = BUILDER.comment("FE per tick while metal_forming.")
+                .defineInRange("consumption", 10, 0, 1_000_000);
+        METAL_FORMER_TIME = BUILDER.comment("Ticks per operation.")
+                .defineInRange("time", 200, 1, 100_000);
         BUILDER.pop();
         BUILDER.push("compressor");
         COMPRESSOR_CAPACITY = BUILDER.comment("Internal buffer, FE.")

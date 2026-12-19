@@ -8,6 +8,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.nezerit6.industrialage.IndustrialAge;
 import net.nezerit6.industrialage.recipe.CrushingRecipe;
 import net.nezerit6.industrialage.recipe.ExtractingRecipe;
+import net.nezerit6.industrialage.recipe.MetalFormingRecipe;
 import net.nezerit6.industrialage.recipe.CompressingRecipe;
 
 public final class ModRecipes {
@@ -22,6 +23,10 @@ public final class ModRecipes {
             () -> RecipeType.simple(IndustrialAge.id("extracting")));
     public static final DeferredHolder<RecipeSerializer<?>, ExtractingRecipe.Serializer> EXTRACTING_SERIALIZER =
             SERIALIZERS.register("extracting", ExtractingRecipe.Serializer::new);
+    public static final DeferredHolder<RecipeType<?>, RecipeType<MetalFormingRecipe>> METAL_FORMING = TYPES.register("metal_forming",
+            () -> RecipeType.simple(IndustrialAge.id("metal_forming")));
+    public static final DeferredHolder<RecipeSerializer<?>, MetalFormingRecipe.Serializer> METAL_FORMING_SERIALIZER =
+            SERIALIZERS.register("metal_forming", MetalFormingRecipe.Serializer::new);
     public static final DeferredHolder<RecipeType<?>, RecipeType<CompressingRecipe>> COMPRESSING = TYPES.register("compressing",
             () -> RecipeType.simple(IndustrialAge.id("compressing")));
     public static final DeferredHolder<RecipeSerializer<?>, CompressingRecipe.Serializer> COMPRESSING_SERIALIZER =

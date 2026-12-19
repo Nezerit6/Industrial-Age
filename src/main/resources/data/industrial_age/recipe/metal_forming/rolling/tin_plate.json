@@ -1,0 +1,10 @@
+{
+  "type": "industrial_age:metal_forming",
+  "mode": "rolling",
+  "ingredient": {
+    "tag": "c:ingots/tin"
+  },
+  "result": {
+    "id": "industrial_age:tin_plate"
+  }
+}

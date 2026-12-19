@@ -10,7 +10,11 @@ public abstract class ProcessingMenu extends SyncedMenu {
     protected final ProcessingMachineBlockEntity machine;
 
     protected ProcessingMenu(MenuType<?> type, int id, Inventory inventory, ProcessingMachineBlockEntity machine) {
-        super(type, id, inventory, machine::getSyncData, 4);
+        this(type, id, inventory, machine, 4);
+    }
+
+    protected ProcessingMenu(MenuType<?> type, int id, Inventory inventory, ProcessingMachineBlockEntity machine, int dataSize) {
+        super(type, id, inventory, machine::getSyncData, dataSize);
         this.machine = machine;
         addSlot(new SlotItemHandler(machine.getItems(), ProcessingMachineBlockEntity.SLOT_INPUT, 56, 17));
         addSlot(new SlotItemHandler(machine.getItems(), ProcessingMachineBlockEntity.SLOT_BATTERY, 56, 53));

@@ -1,0 +1,11 @@
+{
+  "type": "industrial_age:metal_forming",
+  "mode": "extruding",
+  "ingredient": {
+    "tag": "c:ingots/tin"
+  },
+  "result": {
+    "id": "industrial_age:tin_cable",
+    "count": 3
+  }
+}

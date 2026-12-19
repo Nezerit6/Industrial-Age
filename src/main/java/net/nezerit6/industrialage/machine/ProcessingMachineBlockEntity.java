@@ -99,6 +99,11 @@ public abstract class ProcessingMachineBlockEntity extends BlockEntity implement
     protected void onProcessed(ItemStack input) {
     }
 
+    protected void resetProgress() {
+        progress = 0;
+        setChanged();
+    }
+
     public EnergyBuffer getEnergy() {
         return energy;
     }

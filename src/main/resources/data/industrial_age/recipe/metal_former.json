@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "BMB",
+    "KKK"
+  ],
+  "key": {
+    "C": {
+      "item": "industrial_age:circuit"
+    },
+    "B": {
+      "item": "industrial_age:bronze_casing"
+    },
+    "M": {
+      "item": "industrial_age:machine_casing"
+    },
+    "K": {
+      "item": "industrial_age:insulated_copper_cable"
+    }
+  },
+  "result": {
+    "id": "industrial_age:metal_former"
+  }
+}

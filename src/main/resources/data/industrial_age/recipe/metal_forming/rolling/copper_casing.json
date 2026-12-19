@@ -1,0 +1,11 @@
+{
+  "type": "industrial_age:metal_forming",
+  "mode": "rolling",
+  "ingredient": {
+    "tag": "c:plates/copper"
+  },
+  "result": {
+    "id": "industrial_age:copper_casing",
+    "count": 2
+  }
+}

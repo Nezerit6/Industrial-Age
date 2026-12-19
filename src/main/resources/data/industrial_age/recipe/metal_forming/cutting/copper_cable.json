@@ -1,0 +1,11 @@
+{
+  "type": "industrial_age:metal_forming",
+  "mode": "cutting",
+  "ingredient": {
+    "tag": "c:plates/copper"
+  },
+  "result": {
+    "id": "industrial_age:copper_cable",
+    "count": 2
+  }
+}

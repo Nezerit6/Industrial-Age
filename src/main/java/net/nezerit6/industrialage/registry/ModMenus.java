@@ -10,6 +10,7 @@ import net.nezerit6.industrialage.generator.SolidFuelGeneratorMenu;
 import net.nezerit6.industrialage.machine.ElectricFurnaceMenu;
 import net.nezerit6.industrialage.machine.MaceratorMenu;
 import net.nezerit6.industrialage.machine.ExtractorMenu;
+import net.nezerit6.industrialage.machine.MetalFormerMenu;
 import net.nezerit6.industrialage.machine.CompressorMenu;
 import net.nezerit6.industrialage.storage.EnergyCellMenu;
 
@@ -26,6 +27,8 @@ public final class ModMenus {
             REGISTER.register("macerator", () -> IMenuTypeExtension.create(MaceratorMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<ExtractorMenu>> EXTRACTOR =
             REGISTER.register("extractor", () -> IMenuTypeExtension.create(ExtractorMenu::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<MetalFormerMenu>> METAL_FORMER =
+            REGISTER.register("metal_former", () -> IMenuTypeExtension.create(MetalFormerMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<CompressorMenu>> COMPRESSOR =
             REGISTER.register("compressor", () -> IMenuTypeExtension.create(CompressorMenu::new));
 

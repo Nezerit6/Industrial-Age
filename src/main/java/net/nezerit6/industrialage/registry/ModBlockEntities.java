@@ -10,6 +10,7 @@ import net.nezerit6.industrialage.generator.SolidFuelGeneratorBlockEntity;
 import net.nezerit6.industrialage.machine.ElectricFurnaceBlockEntity;
 import net.nezerit6.industrialage.machine.MaceratorBlockEntity;
 import net.nezerit6.industrialage.machine.ExtractorBlockEntity;
+import net.nezerit6.industrialage.machine.MetalFormerBlockEntity;
 import net.nezerit6.industrialage.machine.CompressorBlockEntity;
 import net.nezerit6.industrialage.storage.EnergyCellBlockEntity;
 
@@ -30,6 +31,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(MaceratorBlockEntity::new, ModBlocks.MACERATOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ExtractorBlockEntity>> EXTRACTOR = REGISTER.register("extractor",
             () -> BlockEntityType.Builder.of(ExtractorBlockEntity::new, ModBlocks.EXTRACTOR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MetalFormerBlockEntity>> METAL_FORMER = REGISTER.register("metal_former",
+            () -> BlockEntityType.Builder.of(MetalFormerBlockEntity::new, ModBlocks.METAL_FORMER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompressorBlockEntity>> COMPRESSOR = REGISTER.register("compressor",
             () -> BlockEntityType.Builder.of(CompressorBlockEntity::new, ModBlocks.COMPRESSOR.get()).build(null));
 

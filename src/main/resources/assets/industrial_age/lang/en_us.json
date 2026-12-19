@@ -78,5 +78,10 @@
   "item.industrial_age.gold_plate": "Gold Plate",
   "block.industrial_age.bronze_block": "Block of Bronze",
   "block.industrial_age.extractor": "Extractor",
-  "block.industrial_age.compressor": "Compressor"
+  "block.industrial_age.compressor": "Compressor",
+  "block.industrial_age.metal_former": "Metal Former",
+  "gui.industrial_age.metal_former.mode.extruding": "Mode: extruding",
+  "gui.industrial_age.metal_former.mode.rolling": "Mode: rolling",
+  "gui.industrial_age.metal_former.mode.cutting": "Mode: cutting",
+  "gui.industrial_age.metal_former.switch": "Click to switch"
 }
