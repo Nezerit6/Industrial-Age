@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:plates/copper"
+    },
+    {
+      "item": "industrial_age:iron_forge_hammer"
+    }
+  ],
+  "result": {
+    "id": "industrial_age:copper_casing",
+    "count": 2
+  }
+}

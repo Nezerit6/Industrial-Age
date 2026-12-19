@@ -26,6 +26,7 @@ public final class ModItems {
     public static final DeferredItem<Item> TIN_INGOT = REGISTER.registerSimpleItem("tin_ingot");
     public static final DeferredItem<Item> TIN_NUGGET = REGISTER.registerSimpleItem("tin_nugget");
     public static final DeferredItem<BlockItem> TIN_BLOCK = REGISTER.registerSimpleBlockItem(ModBlocks.TIN_BLOCK);
+    public static final DeferredItem<BlockItem> BRONZE_BLOCK = REGISTER.registerSimpleBlockItem(ModBlocks.BRONZE_BLOCK);
     public static final DeferredItem<BlockItem> RAW_TIN_BLOCK = REGISTER.registerSimpleBlockItem(ModBlocks.RAW_TIN_BLOCK);
     public static final DeferredItem<BlockItem> RUBBER_LOG = REGISTER.registerSimpleBlockItem(ModBlocks.RUBBER_LOG);
     public static final DeferredItem<BlockItem> STRIPPED_RUBBER_LOG = REGISTER.registerSimpleBlockItem(ModBlocks.STRIPPED_RUBBER_LOG);
@@ -67,12 +68,18 @@ public final class ModItems {
     public static final DeferredItem<Item> TIN_DUST = REGISTER.registerSimpleItem("tin_dust");
     public static final DeferredItem<Item> BRONZE_DUST = REGISTER.registerSimpleItem("bronze_dust");
     public static final DeferredItem<Item> BRONZE_INGOT = REGISTER.registerSimpleItem("bronze_ingot");
+    public static final DeferredItem<Item> BRONZE_NUGGET = REGISTER.registerSimpleItem("bronze_nugget");
     public static final DeferredItem<Item> CIRCUIT = REGISTER.registerSimpleItem("circuit");
     public static final DeferredItem<Item> IRON_PLATE = REGISTER.registerSimpleItem("iron_plate");
     public static final DeferredItem<Item> COPPER_PLATE = REGISTER.registerSimpleItem("copper_plate");
     public static final DeferredItem<Item> TIN_PLATE = REGISTER.registerSimpleItem("tin_plate");
     public static final DeferredItem<Item> BRONZE_PLATE = REGISTER.registerSimpleItem("bronze_plate");
+    public static final DeferredItem<Item> GOLD_PLATE = REGISTER.registerSimpleItem("gold_plate");
     public static final DeferredItem<Item> TIN_CASING = REGISTER.registerSimpleItem("tin_casing");
+    public static final DeferredItem<Item> IRON_CASING = REGISTER.registerSimpleItem("iron_casing");
+    public static final DeferredItem<Item> COPPER_CASING = REGISTER.registerSimpleItem("copper_casing");
+    public static final DeferredItem<Item> BRONZE_CASING = REGISTER.registerSimpleItem("bronze_casing");
+    public static final DeferredItem<Item> GOLD_CASING = REGISTER.registerSimpleItem("gold_casing");
     public static final DeferredItem<CraftingToolItem> IRON_FORGE_HAMMER = REGISTER.registerItem("iron_forge_hammer", properties -> new CraftingToolItem(properties, 80));
     public static final DeferredItem<WrenchItem> WRENCH = REGISTER.registerItem("wrench", WrenchItem::new);
     public static final DeferredItem<CraftingToolItem> CUTTER = REGISTER.registerItem("cutter", properties -> new CraftingToolItem(properties, 60));

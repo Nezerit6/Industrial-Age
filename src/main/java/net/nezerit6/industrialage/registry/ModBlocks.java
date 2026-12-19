@@ -59,6 +59,9 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> TIN_BLOCK = REGISTER.registerSimpleBlock("tin_block",
             BlockBehaviour.Properties.of().mapColor(MapColor.CLAY).requiresCorrectToolForDrops()
                     .strength(5.0f, 6.0f).sound(SoundType.METAL));
+    public static final DeferredBlock<Block> BRONZE_BLOCK = REGISTER.registerSimpleBlock("bronze_block",
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).requiresCorrectToolForDrops()
+                    .strength(5.0f, 6.0f).sound(SoundType.METAL));
     public static final DeferredBlock<Block> RAW_TIN_BLOCK = REGISTER.registerSimpleBlock("raw_tin_block",
             BlockBehaviour.Properties.of().mapColor(MapColor.CLAY).requiresCorrectToolForDrops()
                     .strength(5.0f, 6.0f));

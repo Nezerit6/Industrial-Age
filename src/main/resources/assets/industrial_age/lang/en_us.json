@@ -53,6 +53,7 @@
   "item.industrial_age.tin_casing": "Tin Item Casing",
   "item.industrial_age.battery": "Battery",
   "item.industrial_age.bronze_ingot": "Bronze Ingot",
+  "item.industrial_age.bronze_nugget": "Bronze Nugget",
   "block.industrial_age.macerator": "Macerator",
   "item.industrial_age.crushed_iron_ore": "Crushed Iron Ore",
   "item.industrial_age.crushed_copper_ore": "Crushed Copper Ore",
@@ -69,5 +70,11 @@
   "subtitles.industrial_age.block.electric_furnace.loop": "Electric furnace hums",
   "subtitles.industrial_age.block.generator.loop": "Generator burns",
   "subtitles.industrial_age.block.machine.interrupt": "Machine stops",
-  "subtitles.industrial_age.block.machine.overload": "Machine overloads"
+  "subtitles.industrial_age.block.machine.overload": "Machine overloads",
+  "item.industrial_age.iron_casing": "Iron Item Casing",
+  "item.industrial_age.copper_casing": "Copper Item Casing",
+  "item.industrial_age.bronze_casing": "Bronze Item Casing",
+  "item.industrial_age.gold_casing": "Gold Item Casing",
+  "item.industrial_age.gold_plate": "Gold Plate",
+  "block.industrial_age.bronze_block": "Block of Bronze"
 }
