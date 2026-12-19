@@ -9,6 +9,7 @@ import net.nezerit6.industrialage.cable.CableBlockEntity;
 import net.nezerit6.industrialage.generator.SolidFuelGeneratorBlockEntity;
 import net.nezerit6.industrialage.machine.ElectricFurnaceBlockEntity;
 import net.nezerit6.industrialage.machine.MaceratorBlockEntity;
+import net.nezerit6.industrialage.machine.ExtractorBlockEntity;
 import net.nezerit6.industrialage.storage.EnergyCellBlockEntity;
 
 public final class ModBlockEntities {
@@ -26,6 +27,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(ElectricFurnaceBlockEntity::new, ModBlocks.ELECTRIC_FURNACE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MaceratorBlockEntity>> MACERATOR = REGISTER.register("macerator",
             () -> BlockEntityType.Builder.of(MaceratorBlockEntity::new, ModBlocks.MACERATOR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ExtractorBlockEntity>> EXTRACTOR = REGISTER.register("extractor",
+            () -> BlockEntityType.Builder.of(ExtractorBlockEntity::new, ModBlocks.EXTRACTOR.get()).build(null));
 
     private ModBlockEntities() {
     }

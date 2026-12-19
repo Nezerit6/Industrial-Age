@@ -15,6 +15,9 @@ public final class Config {
     public static final ModConfigSpec.IntValue MACERATOR_CAPACITY;
     public static final ModConfigSpec.IntValue MACERATOR_CONSUMPTION;
     public static final ModConfigSpec.IntValue MACERATOR_TIME;
+    public static final ModConfigSpec.IntValue EXTRACTOR_CAPACITY;
+    public static final ModConfigSpec.IntValue EXTRACTOR_CONSUMPTION;
+    public static final ModConfigSpec.IntValue EXTRACTOR_TIME;
 
     static {
         BUILDER.push("solid_fuel_generator");
@@ -44,6 +47,14 @@ public final class Config {
                 .defineInRange("consumption", 2, 0, 1_000_000);
         MACERATOR_TIME = BUILDER.comment("Ticks per operation.")
                 .defineInRange("time", 300, 1, 100_000);
+        BUILDER.pop();
+        BUILDER.push("extractor");
+        EXTRACTOR_CAPACITY = BUILDER.comment("Internal buffer, FE.")
+                .defineInRange("capacity", 2000, 1, Integer.MAX_VALUE);
+        EXTRACTOR_CONSUMPTION = BUILDER.comment("FE per tick while extracting.")
+                .defineInRange("consumption", 2, 0, 1_000_000);
+        EXTRACTOR_TIME = BUILDER.comment("Ticks per operation.")
+                .defineInRange("time", 400, 1, 100_000);
         BUILDER.pop();
     }
 

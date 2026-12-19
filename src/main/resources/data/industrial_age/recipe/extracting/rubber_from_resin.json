@@ -1,0 +1,10 @@
+{
+  "type": "industrial_age:extracting",
+  "ingredient": {
+    "item": "industrial_age:sticky_resin"
+  },
+  "result": {
+    "id": "industrial_age:rubber",
+    "count": 3
+  }
+}

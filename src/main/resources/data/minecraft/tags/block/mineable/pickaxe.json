@@ -9,6 +9,7 @@
     "industrial_age:electric_furnace",
     "industrial_age:macerator",
     "industrial_age:machine_casing",
-    "industrial_age:bronze_block"
+    "industrial_age:bronze_block",
+    "industrial_age:extractor"
   ]
 }

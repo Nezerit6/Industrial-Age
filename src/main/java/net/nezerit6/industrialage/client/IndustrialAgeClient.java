@@ -12,6 +12,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.nezerit6.industrialage.IndustrialAge;
 import net.nezerit6.industrialage.item.BatteryItem;
+import net.nezerit6.industrialage.machine.ExtractorMenu;
 import net.nezerit6.industrialage.machine.MaceratorMenu;
 import net.nezerit6.industrialage.registry.ModBlockEntities;
 import net.nezerit6.industrialage.registry.ModItems;
@@ -40,6 +41,8 @@ public final class IndustrialAgeClient {
         event.register(ModMenus.ELECTRIC_FURNACE.get(), ElectricFurnaceScreen::new);
         event.register(ModMenus.MACERATOR.get(), (MaceratorMenu menu, Inventory inventory, Component title) ->
                 new ProcessingScreen<>(menu, inventory, title, IndustrialAge.id("textures/gui/container/macerator.png")));
+        event.register(ModMenus.EXTRACTOR.get(), (ExtractorMenu menu, Inventory inventory, Component title) ->
+                new ProcessingScreen<>(menu, inventory, title, IndustrialAge.id("textures/gui/container/extractor.png")));
     }
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {

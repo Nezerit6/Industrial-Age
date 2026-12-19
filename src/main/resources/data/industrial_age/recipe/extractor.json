@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "T T",
+    " M ",
+    "TCT"
+  ],
+  "key": {
+    "T": {
+      "item": "industrial_age:treetap"
+    },
+    "M": {
+      "item": "industrial_age:machine_casing"
+    },
+    "C": {
+      "item": "industrial_age:circuit"
+    }
+  },
+  "result": {
+    "id": "industrial_age:extractor",
+    "count": 1
+  }
+}
