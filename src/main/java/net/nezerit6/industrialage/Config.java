@@ -18,6 +18,9 @@ public final class Config {
     public static final ModConfigSpec.IntValue EXTRACTOR_CAPACITY;
     public static final ModConfigSpec.IntValue EXTRACTOR_CONSUMPTION;
     public static final ModConfigSpec.IntValue EXTRACTOR_TIME;
+    public static final ModConfigSpec.IntValue COMPRESSOR_CAPACITY;
+    public static final ModConfigSpec.IntValue COMPRESSOR_CONSUMPTION;
+    public static final ModConfigSpec.IntValue COMPRESSOR_TIME;
 
     static {
         BUILDER.push("solid_fuel_generator");
@@ -54,6 +57,14 @@ public final class Config {
         EXTRACTOR_CONSUMPTION = BUILDER.comment("FE per tick while extracting.")
                 .defineInRange("consumption", 2, 0, 1_000_000);
         EXTRACTOR_TIME = BUILDER.comment("Ticks per operation.")
+                .defineInRange("time", 400, 1, 100_000);
+        BUILDER.pop();
+        BUILDER.push("compressor");
+        COMPRESSOR_CAPACITY = BUILDER.comment("Internal buffer, FE.")
+                .defineInRange("capacity", 2000, 1, Integer.MAX_VALUE);
+        COMPRESSOR_CONSUMPTION = BUILDER.comment("FE per tick while compressing.")
+                .defineInRange("consumption", 2, 0, 1_000_000);
+        COMPRESSOR_TIME = BUILDER.comment("Ticks per operation.")
                 .defineInRange("time", 400, 1, 100_000);
         BUILDER.pop();
     }

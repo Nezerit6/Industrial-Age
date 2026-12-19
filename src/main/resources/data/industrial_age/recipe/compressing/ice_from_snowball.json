@@ -1,0 +1,9 @@
+{
+  "type": "industrial_age:compressing",
+  "ingredient": {
+    "item": "minecraft:snowball"
+  },
+  "result": {
+    "id": "minecraft:ice"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "industrial_age:block/machine/machine_top",
+    "bottom": "industrial_age:block/machine/machine_bottom",
+    "side": "industrial_age:block/machine/machine_side",
+    "front": "industrial_age:block/machine/compressor_front"
+  }
+}

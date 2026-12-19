@@ -93,6 +93,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> ELECTRIC_FURNACE = REGISTER.registerSimpleBlockItem(ModBlocks.ELECTRIC_FURNACE);
     public static final DeferredItem<BlockItem> MACERATOR = REGISTER.registerSimpleBlockItem(ModBlocks.MACERATOR);
     public static final DeferredItem<BlockItem> EXTRACTOR = REGISTER.registerSimpleBlockItem(ModBlocks.EXTRACTOR);
+    public static final DeferredItem<BlockItem> COMPRESSOR = REGISTER.registerSimpleBlockItem(ModBlocks.COMPRESSOR);
     public static final DeferredItem<BlockItem> LV_ENERGY_CELL = REGISTER.registerSimpleBlockItem(ModBlocks.LV_ENERGY_CELL);
 
     private ModItems() {

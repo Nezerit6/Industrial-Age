@@ -1,0 +1,9 @@
+{
+  "type": "industrial_age:compressing",
+  "ingredient": {
+    "item": "minecraft:netherrack"
+  },
+  "result": {
+    "id": "minecraft:nether_brick"
+  }
+}

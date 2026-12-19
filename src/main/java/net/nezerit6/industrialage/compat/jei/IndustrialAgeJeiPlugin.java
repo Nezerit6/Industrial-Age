@@ -18,9 +18,11 @@ import net.nezerit6.industrialage.IndustrialAge;
 import net.nezerit6.industrialage.client.ProcessingScreen;
 import net.nezerit6.industrialage.machine.ElectricFurnaceMenu;
 import net.nezerit6.industrialage.machine.ExtractorMenu;
+import net.nezerit6.industrialage.machine.CompressorMenu;
 import net.nezerit6.industrialage.machine.MaceratorMenu;
 import net.nezerit6.industrialage.recipe.CrushingRecipe;
 import net.nezerit6.industrialage.recipe.ExtractingRecipe;
+import net.nezerit6.industrialage.recipe.CompressingRecipe;
 import net.nezerit6.industrialage.registry.ModItems;
 import net.nezerit6.industrialage.registry.ModRecipes;
 
@@ -31,6 +33,7 @@ import java.util.List;
 public class IndustrialAgeJeiPlugin implements IModPlugin {
     public static final RecipeType<RecipeHolder<CrushingRecipe>> CRUSHING = RecipeType.createRecipeHolderType(IndustrialAge.id("crushing"));
     public static final RecipeType<RecipeHolder<ExtractingRecipe>> EXTRACTING = RecipeType.createRecipeHolderType(IndustrialAge.id("extracting"));
+    public static final RecipeType<RecipeHolder<CompressingRecipe>> COMPRESSING = RecipeType.createRecipeHolderType(IndustrialAge.id("compressing"));
 
     @Override
     public ResourceLocation getPluginUid() {
@@ -41,18 +44,21 @@ public class IndustrialAgeJeiPlugin implements IModPlugin {
     public void registerCategories(IRecipeCategoryRegistration registration) {
         registration.addRecipeCategories(new CrushingCategory(registration.getJeiHelpers().getGuiHelper(), CRUSHING, ModItems.MACERATOR.get(), Config.MACERATOR_TIME.getDefault()));
         registration.addRecipeCategories(new ExtractingCategory(registration.getJeiHelpers().getGuiHelper(), EXTRACTING, ModItems.EXTRACTOR.get(), Config.EXTRACTOR_TIME.getDefault()));
+        registration.addRecipeCategories(new CompressingCategory(registration.getJeiHelpers().getGuiHelper(), COMPRESSING, ModItems.COMPRESSOR.get(), Config.COMPRESSOR_TIME.getDefault()));
     }
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         registration.addRecipes(CRUSHING, Minecraft.getInstance().level.getRecipeManager().getAllRecipesFor(ModRecipes.CRUSHING.get()));
         registration.addRecipes(EXTRACTING, Minecraft.getInstance().level.getRecipeManager().getAllRecipesFor(ModRecipes.EXTRACTING.get()));
+        registration.addRecipes(COMPRESSING, Minecraft.getInstance().level.getRecipeManager().getAllRecipesFor(ModRecipes.COMPRESSING.get()));
     }
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(ModItems.MACERATOR.get(), CRUSHING);
         registration.addRecipeCatalyst(ModItems.EXTRACTOR.get(), EXTRACTING);
+        registration.addRecipeCatalyst(ModItems.COMPRESSOR.get(), COMPRESSING);
         registration.addRecipeCatalyst(ModItems.ELECTRIC_FURNACE.get(), RecipeTypes.SMELTING);
     }
 
@@ -64,6 +70,7 @@ public class IndustrialAgeJeiPlugin implements IModPlugin {
             public Collection<IGuiClickableArea> getGuiClickableAreas(ProcessingScreen<?> screen, double mouseX, double mouseY) {
                 RecipeType<?> type = screen.getMenu() instanceof MaceratorMenu ? CRUSHING
                         : screen.getMenu() instanceof ExtractorMenu ? EXTRACTING
+                        : screen.getMenu() instanceof CompressorMenu ? COMPRESSING
                         : screen.getMenu() instanceof ElectricFurnaceMenu ? RecipeTypes.SMELTING : null;
                 return type == null ? List.of() : List.of(IGuiClickableArea.createBasic(79, 34, 24, 16, type));
             }

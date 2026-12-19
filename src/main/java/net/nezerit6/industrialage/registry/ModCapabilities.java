@@ -8,6 +8,7 @@ import net.nezerit6.industrialage.generator.SolidFuelGeneratorBlockEntity;
 import net.nezerit6.industrialage.item.BatteryEnergyStorage;
 import net.nezerit6.industrialage.machine.ElectricFurnaceBlockEntity;
 import net.nezerit6.industrialage.machine.ExtractorBlockEntity;
+import net.nezerit6.industrialage.machine.CompressorBlockEntity;
 import net.nezerit6.industrialage.machine.MaceratorBlockEntity;
 import net.nezerit6.industrialage.storage.EnergyCellBlockEntity;
 
@@ -29,6 +30,10 @@ public final class ModCapabilities {
         event.registerBlockEntity(EnergyCapabilities.BLOCK, extractor, (be, side) -> be.getEnergy());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, extractor, (be, side) -> new FeStorageAdapter(be.getEnergy(), side));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, extractor, ExtractorBlockEntity::getItemHandler);
+        var compressor = ModBlockEntities.COMPRESSOR.get();
+        event.registerBlockEntity(EnergyCapabilities.BLOCK, compressor, (be, side) -> be.getEnergy());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, compressor, (be, side) -> new FeStorageAdapter(be.getEnergy(), side));
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, compressor, CompressorBlockEntity::getItemHandler);
         var cell = ModBlockEntities.ENERGY_CELL.get();
         event.registerBlockEntity(EnergyCapabilities.BLOCK, cell, (be, side) -> be.getEnergy());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, cell, (be, side) -> new FeStorageAdapter(be.getEnergy(), side));
