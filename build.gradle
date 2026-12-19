@@ -5,7 +5,12 @@ plugins {
     id 'idea'
 }
 
-version = mod_version
+def buildNumber = System.getenv('BUILD_NUMBER') ?: providers.exec {
+    commandLine 'git', 'rev-list', '--count', 'HEAD'
+    ignoreExitValue = true
+}.standardOutput.asText.map { it.trim() }.getOrElse('').with { it.isEmpty() ? '0' : it }
+
+version = "${mod_version}.${buildNumber}"
 group = mod_group_id
 
 base {
@@ -73,7 +78,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_id                 : mod_id,
             mod_name               : mod_name,
             mod_license            : mod_license,
-            mod_version            : mod_version,
+            mod_version            : version,
             mod_authors            : mod_authors,
             mod_description        : mod_description
     ]
