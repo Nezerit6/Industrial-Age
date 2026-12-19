@@ -11,6 +11,7 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -27,6 +28,7 @@ public class EnergyCellBlockEntity extends BlockEntity implements MenuProvider {
     public static final int SLOT_CHARGE = 0;
     public static final int SLOT_DISCHARGE = 1;
     public static final int BAR_LENGTH = 8;
+    private static final double WRENCH_RETAINED = 0.8;
 
     private final EnergyBuffer energy = new EnergyBuffer(Config.ENERGY_CELL_CAPACITY::get, () -> VoltageTier.LOW, () -> VoltageTier.LOW,
             () -> 1, side -> side != facing(), side -> side == facing(), this::setChanged);
@@ -46,6 +48,17 @@ public class EnergyCellBlockEntity extends BlockEntity implements MenuProvider {
 
     public EnergyCellBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ENERGY_CELL.get(), pos, state);
+    }
+
+    public ItemStack wrenchDrop() {
+        ItemStack drop = new ItemStack(getBlockState().getBlock());
+        long kept = (long) (energy.getStored() * WRENCH_RETAINED);
+        if (kept > 0) {
+            CompoundTag tag = new CompoundTag();
+            tag.putLong("Energy", kept);
+            BlockItem.setBlockEntityData(drop, getType(), tag);
+        }
+        return drop;
     }
 
     public Direction facing() {

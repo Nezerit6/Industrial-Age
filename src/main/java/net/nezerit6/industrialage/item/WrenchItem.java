@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.nezerit6.industrialage.machine.MachineBlock;
 import net.nezerit6.industrialage.registry.ModSounds;
 import net.nezerit6.industrialage.storage.EnergyCellBlock;
+import net.nezerit6.industrialage.storage.EnergyCellBlockEntity;
 
 public class WrenchItem extends Item {
     public static final int ROTATE_COST = 1;
@@ -55,8 +56,9 @@ public class WrenchItem extends Item {
             level.setBlockAndUpdate(pos, state.setValue(property, target));
             damage(wrench, ROTATE_COST, player, context);
         } else {
+            ItemStack drop = level.getBlockEntity(pos) instanceof EnergyCellBlockEntity cell ? cell.wrenchDrop() : new ItemStack(state.getBlock());
             level.removeBlock(pos, false);
-            Block.popResource(level, pos, new ItemStack(state.getBlock()));
+            Block.popResource(level, pos, drop);
             damage(wrench, REMOVE_COST, player, context);
         }
         level.playSound(null, pos, ModSounds.WRENCH_USE.get(), SoundSource.BLOCKS, 0.8f, 0.9f + level.random.nextFloat() * 0.2f);
