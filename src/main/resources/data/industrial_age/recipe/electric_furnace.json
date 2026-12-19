@@ -2,11 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "pattern": [
-    " C ",
+    "KCK",
     "RMR",
-    " F "
+    "PFP"
   ],
   "key": {
+    "K": {
+      "tag": "c:plates/copper"
+    },
     "C": {
       "item": "industrial_age:circuit"
     },
@@ -15,6 +18,9 @@
     },
     "M": {
       "item": "industrial_age:machine_casing"
+    },
+    "P": {
+      "tag": "c:plates/iron"
     },
     "F": {
       "item": "minecraft:furnace"

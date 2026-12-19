@@ -4,17 +4,20 @@
   "pattern": [
     "PCP",
     "BBB",
-    "PPP"
+    "PMP"
   ],
   "key": {
     "P": {
       "tag": "c:plates/tin"
     },
     "C": {
-      "item": "industrial_age:insulated_tin_cable"
+      "item": "industrial_age:insulated_copper_cable"
     },
     "B": {
       "item": "industrial_age:battery"
+    },
+    "M": {
+      "item": "industrial_age:machine_casing"
     }
   },
   "result": {

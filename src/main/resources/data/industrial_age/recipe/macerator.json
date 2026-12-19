@@ -3,15 +3,15 @@
   "category": "redstone",
   "pattern": [
     "FFF",
-    "SMS",
+    "BMB",
     "PCP"
   ],
   "key": {
     "F": {
       "item": "minecraft:flint"
     },
-    "S": {
-      "tag": "c:cobblestones"
+    "B": {
+      "tag": "c:plates/bronze"
     },
     "M": {
       "item": "industrial_age:machine_casing"

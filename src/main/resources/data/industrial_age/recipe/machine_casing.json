@@ -2,11 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "III",
+    "TIT",
     "I I",
-    "III"
+    "TIT"
   ],
   "key": {
+    "T": {
+      "tag": "c:plates/tin"
+    },
     "I": {
       "tag": "c:plates/iron"
     }
